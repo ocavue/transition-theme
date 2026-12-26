@@ -3,7 +3,7 @@ export const SITE_NAME = 'transition-theme-toggle'
 export const SITE_URL = 'https://transition-theme-toggle.ocavue.com'
 
 export const SITE_DESCRIPTION =
-  'A light and dark theme toggle with animated transitions, for Astro, React, Preact, Vue, Solid, Svelte, and plain HTML.'
+  'A light and dark theme toggle with animated transitions, for React, Vue, Svelte, Astro, Preact, Solid, and plain HTML.'
 
 export const GITHUB_URL = 'https://github.com/ocavue/transition-theme-toggle'
 

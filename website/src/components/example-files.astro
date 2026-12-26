@@ -1,0 +1,127 @@
+---
+import type { Example } from '../examples/index.ts'
+
+import CodeBlock from './code-block.astro'
+
+interface Props {
+  example: Example
+}
+
+const { example } = Astro.props
+const files = example.files.map((file, i) => ({
+  ...file,
+  id: `${example.id}-file-${i}`,
+}))
+---
+
+<div class="example">
+  <div class="bar">
+    <div
+      class="files"
+      role="tablist"
+      aria-label={`${example.name} files`}
+      data-tabs
+    >
+      {
+        files.map((file, i) => (
+          <button
+            type="button"
+            class="file"
+            role="tab"
+            id={`tab-${file.id}`}
+            aria-controls={`panel-${file.id}`}
+            aria-selected={i === 0 ? 'true' : 'false'}
+            tabindex={i === 0 ? 0 : -1}
+          >
+            {file.path}
+          </button>
+        ))
+      }
+    </div>
+    <div class="live"><slot /></div>
+  </div>
+  <div class="panels">
+    {
+      files.map((file, i) => (
+        <div
+          class="panel"
+          role="tabpanel"
+          id={`panel-${file.id}`}
+          aria-labelledby={`tab-${file.id}`}
+          data-active={i === 0 ? '' : undefined}
+        >
+          <CodeBlock lines={file.lines} lang={file.lang} />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .example {
+    min-width: 0;
+  }
+
+  .bar {
+    display: flex;
+    align-items: stretch;
+    border-bottom: var(--border-hairline) solid var(--color-line);
+    background: var(--color-sunken);
+  }
+
+  .files {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .file {
+    flex: none;
+    padding-inline: var(--space-4);
+    border-right: var(--border-hairline) solid var(--color-line);
+    color: var(--color-text-faint);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .file:focus-visible {
+    outline-offset: calc(var(--border-focus) * -1);
+  }
+
+  .file[aria-selected='true'] {
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .live {
+    display: grid;
+    flex: none;
+    place-items: center;
+    padding: var(--space-1) var(--space-3);
+    border-left: var(--border-hairline) solid var(--color-line);
+  }
+
+  .panels {
+    display: grid;
+  }
+
+  .panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+    visibility: hidden;
+  }
+
+  .panel[data-active] {
+    visibility: inherit;
+  }
+
+  @media (hover: hover) {
+    .file:hover {
+      color: var(--color-text);
+    }
+  }
+</style>

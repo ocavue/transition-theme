@@ -2,15 +2,16 @@
 import { Code } from 'astro:components'
 import type { ComponentProps } from 'astro/types'
 
+import { getCode, type ExampleLine } from '../examples/lines.ts'
+
 import { DEFAULT_ANIMATION } from './animations.ts'
 import CopyButton from './copy-button.astro'
-import { getCode, type SnippetLine } from './snippets.ts'
 
 type CodeProps = ComponentProps<typeof Code>
 type Transformer = NonNullable<CodeProps['transformers']>[number]
 
 interface Props {
-  lines: SnippetLine[]
+  lines: ExampleLine[]
   lang: CodeProps['lang']
 }
 

@@ -10,7 +10,12 @@ export function trackIndicator(
     const active = getActive()
     if (!active) return
     container.style.setProperty('--indicator-x', `${active.offsetLeft}px`)
+    container.style.setProperty('--indicator-y', `${active.offsetTop}px`)
     container.style.setProperty('--indicator-width', `${active.offsetWidth}px`)
+    container.style.setProperty(
+      '--indicator-height',
+      `${active.offsetHeight}px`,
+    )
   }
 
   new ResizeObserver(sync).observe(container)

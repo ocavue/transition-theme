@@ -4,6 +4,7 @@ import { GITHUB_URL } from '../site.ts'
 
 export interface AnimationInfo {
   name: string
+  exportName: string
   preset?: AnimationName
 }
 
@@ -30,14 +31,13 @@ const PRESET_NAMES: AnimationName[] = [
   'none',
 ]
 
-const CUSTOM_NAMES = ['glitch', 'shigure-ui']
-
-export const CUSTOM_ANIMATIONS: AnimationInfo[] = CUSTOM_NAMES.map((name) => ({
-  name,
-}))
+export const CUSTOM_ANIMATIONS: AnimationInfo[] = [
+  { name: 'glitch', exportName: 'glitch' },
+  { name: 'shigure-ui', exportName: 'shigureUi' },
+]
 
 export const ANIMATIONS: AnimationInfo[] = [
-  ...PRESET_NAMES.map((name) => ({ name, preset: name })),
+  ...PRESET_NAMES.map((name) => ({ name, exportName: name, preset: name })),
   ...CUSTOM_ANIMATIONS,
 ]
 

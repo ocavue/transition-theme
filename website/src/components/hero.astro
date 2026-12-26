@@ -2,7 +2,16 @@
 import CopyPrompt from './copy-prompt.astro'
 import HeroToggle from './hero-toggle.astro'
 import InstallCommand from './install-command.astro'
-import { snippets } from './snippets.ts'
+
+const FRAMEWORKS = [
+  'React',
+  'Vue',
+  'Svelte',
+  'Astro',
+  'Preact',
+  'Solid',
+  'Web Component',
+]
 ---
 
 <section class="hero">
@@ -13,7 +22,7 @@ import { snippets } from './snippets.ts'
       <span class="soft">with view transitions.</span>
     </h1>
     <ul class="targets" aria-label="Frameworks">
-      {snippets.map((snippet) => <li>{snippet.name}</li>)}
+      {FRAMEWORKS.map((framework) => <li>{framework}</li>)}
     </ul>
     <div class="actions">
       <InstallCommand />

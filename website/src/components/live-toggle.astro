@@ -1,0 +1,41 @@
+---
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/astro'
+
+import type { ExampleEntry } from '../examples/index.ts'
+
+import TogglePreact from './toggle-preact.tsx'
+import ToggleReact from './toggle-react.tsx'
+import ToggleSolid from './toggle-solid.tsx'
+import ToggleSvelte from './toggle-svelte.svelte'
+import ToggleVue from './toggle-vue.vue'
+
+interface Props {
+  entry: ExampleEntry
+}
+
+const { entry } = Astro.props
+---
+
+{
+  entry === 'astro' && (
+    <ThemeToggle class="live-toggle" aria-label="Toggle theme" data-live-toggle>
+      <ThemeIcon stroke-width="1.75" />
+    </ThemeToggle>
+  )
+}
+{entry === 'react' && <ToggleReact client:visible />}
+{entry === 'preact' && <TogglePreact client:visible />}
+{entry === 'vue' && <ToggleVue client:visible />}
+{entry === 'solid' && <ToggleSolid client:visible />}
+{entry === 'svelte' && <ToggleSvelte client:visible />}
+{
+  entry === 'web' && (
+    <transition-theme-toggle
+      class="live-toggle"
+      aria-label="Toggle theme"
+      data-live-toggle
+    >
+      <ThemeIcon stroke-width="1.75" />
+    </transition-theme-toggle>
+  )
+}
