@@ -2,7 +2,9 @@ import { trackIndicator } from './segmented.ts'
 
 const KEY_STEPS: Partial<Record<string, number>> = {
   ArrowRight: 1,
+  ArrowDown: 1,
   ArrowLeft: -1,
+  ArrowUp: -1,
 }
 
 function setupTabs(tablist: HTMLElement): void {
