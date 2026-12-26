@@ -254,7 +254,7 @@ To use other icons, do not render `ThemeIcon`. Render both icons inside `ThemeTo
 ```
 
 ```css
-.dark .icon-light,
+:root.dark .icon-light,
 :root:not(.dark) .icon-dark {
   display: none;
 }

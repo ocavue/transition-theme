@@ -14,10 +14,12 @@ A light and dark theme toggle with animated [view transitions](https://developer
 
 ## Let an AI agent do it
 
-Give your agent this prompt:
+Copy this prompt and give it to your coding agent:
 
 ```text
-Read https://transition-theme-toggle.ocavue.com/llms.txt and add a light and dark theme toggle to this project with transition-theme-toggle.
+Read https://transition-theme-toggle.ocavue.com/llms.txt
+and add a light and dark theme toggle to this project
+with transition-theme-toggle.
 ```
 
 ## Install
@@ -490,7 +492,7 @@ In Tailwind CSS, `dark:` follows the system theme by default. Add this line to m
 Then show one icon in each theme:
 
 ```css
-.dark .icon-light,
+:root.dark .icon-light,
 :root:not(.dark) .icon-dark {
   display: none;
 }
