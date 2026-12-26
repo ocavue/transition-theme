@@ -41,8 +41,8 @@ export type TransitionAnimation = (geometry: AnimationGeometry) => AnimationSpec
  *
  * - `duration`: the duration in milliseconds.
  * - `easing`: the [easing function](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function).
- * - `reverse`: plays the animation backward. The shape then closes over the old
- *   theme.
+ * - `reverse`: plays the animation backward. A shape then closes over the old
+ *   theme, and `zoom` zooms out.
  * - `origin`: starts at the center of the page, or at the point where the user
  *   triggered the toggle. The default is `"center"` for `sparkle` and `zoom`,
  *   and `"pointer"` for the others.
@@ -96,6 +96,7 @@ export type AnimationConfig =
       name: 'zoom'
       duration?: number
       easing?: string
+      reverse?: boolean
       origin?: 'center' | 'pointer'
     }
   | {

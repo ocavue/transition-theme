@@ -544,7 +544,7 @@ Pass an object to change how an animation plays:
 
 - `duration` and `easing` work with every animation except `fade` and `none`.
 - `origin` works with every shape and with `zoom`. The default is `"center"` for `sparkle` and `zoom`, and `"pointer"` for the others.
-- `reverse` works with every shape and every edge.
+- `reverse` works with every shape, every edge, and `zoom`.
 
 ### Your own animation
 
