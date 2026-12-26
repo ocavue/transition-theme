@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.2
+
+### Patch Changes
+
+- Updated dependencies [8ab01d7]
+- Updated dependencies [bd800d8]
+- Updated dependencies [8ab01d7]
+  - transition-theme-toggle@0.3.0
+
 ## 0.9.1
 
 ### Patch Changes
