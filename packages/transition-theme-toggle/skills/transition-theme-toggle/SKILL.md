@@ -240,6 +240,28 @@ With Tailwind CSS, this configuration is required. By default, the `dark:` varia
 
 If the project already has its own theme logic (a script that reads `localStorage`, a `next-themes` provider, a `prefers-color-scheme` media query in CSS), remove it or replace it. Two sources of the theme make the page flash.
 
+## Use your own icon
+
+`ThemeIcon` renders a sun in the light theme and a moon in the dark theme. Its size is `1em` and its color is `currentColor`, so the `font-size` and `color` of the button change it.
+
+To use other icons, do not render `ThemeIcon`. Render both icons inside `ThemeToggle`, and hide one of them with CSS that follows the `dark` class. Do not select the icon with `useDisplayTheme()`, because the server does not know the theme of the user:
+
+```tsx
+<ThemeToggle aria-label="Toggle theme">
+  <Sun className="icon-light" />
+  <Moon className="icon-dark" />
+</ThemeToggle>
+```
+
+```css
+.dark .icon-light,
+:root:not(.dark) .icon-dark {
+  display: none;
+}
+```
+
+With Tailwind CSS, use the classes `dark:hidden` on the light icon and `hidden dark:block` on the dark icon instead of this CSS.
+
 ## How the theme is stored
 
 - The user preference is `"light"`, `"dark"`, or `"system"`. The default is `"system"`, which follows the `prefers-color-scheme` media query.
@@ -337,7 +359,7 @@ For a control with three choices (light, dark, system), call `setThemeAt(theme, 
 
 `ThemeScript` renders an inline script. With a `script-src` directive that blocks inline scripts, pass a `nonce` prop to `ThemeScript`, or add `themeScriptHash` from `transition-theme-toggle` to the directive, in single quotes: `script-src 'self' '${themeScriptHash}'`.
 
-`ThemeIcon` holds an inline `<style>` element. With a `style-src` directive that blocks inline styles, render your own icon inside `ThemeToggle`.
+`ThemeIcon` holds an inline `<style>` element. With a `style-src` directive that blocks inline styles, [use your own icon](#use-your-own-icon) and put its CSS in a stylesheet.
 
 ## Verify
 

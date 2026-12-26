@@ -417,7 +417,7 @@ export default defineConfig({
 </details>
 
 <details>
-<summary><b>Web Component</b></summary>
+<summary><b>Web Component (Vite)</b></summary>
 
 `index.html`:
 
@@ -433,7 +433,21 @@ export default defineConfig({
 </script>
 ```
 
-To prevent a flash on load, also add `themeScript` to the `<head>`. The React (Vite) example shows how.
+`vite.config.ts`:
+
+```ts
+import { themeScript } from 'transition-theme-toggle'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    {
+      name: 'theme-script',
+      transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
+    },
+  ],
+})
+```
 
 </details>
 
@@ -460,6 +474,26 @@ In Tailwind CSS, `dark:` follows the system theme by default. Add this line to m
 
 ```css
 @custom-variant dark (&:where(.dark, .dark *));
+```
+
+## Use your own icon
+
+`ThemeIcon` is optional. Put your own icons in the button:
+
+```tsx
+<ThemeToggle aria-label="Toggle theme">
+  <Sun className="icon-light" />
+  <Moon className="icon-dark" />
+</ThemeToggle>
+```
+
+Then show one icon in each theme:
+
+```css
+.dark .icon-light,
+:root:not(.dark) .icon-dark {
+  display: none;
+}
 ```
 
 ## Animations
@@ -511,8 +545,6 @@ Pass an object to change how an animation plays:
 - `duration` and `easing` work with every animation except `fade` and `none`.
 - `origin` works with every shape and with `zoom`. The default is `"center"` for `sparkle` and `zoom`, and `"pointer"` for the others.
 - `reverse` works with every shape and every edge.
-
-In Vue, write `:animation="{ name: 'circle', duration: 800 }"`. On the Web Component, write JSON: `animation='{"name":"circle","duration":800}'`.
 
 ### Your own animation
 
