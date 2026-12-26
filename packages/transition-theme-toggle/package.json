@@ -1,0 +1,17 @@
+{
+  "name": "transition-theme-toggle",
+  "type": "module",
+  "version": "0.3.0",
+  "description": "Renamed to transition-theme",
+  "author": "ocavue <ocavue@gmail.com>",
+  "license": "MIT",
+  "funding": "https://github.com/sponsors/ocavue",
+  "homepage": "https://transition-theme.ocavue.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ocavue/transition-theme.git",
+    "directory": "packages/transition-theme-toggle"
+  },
+  "bugs": "https://github.com/ocavue/transition-theme/issues",
+  "files": []
+}
