@@ -247,12 +247,12 @@ To change how an animation plays, pass an object with its `name` and options:
 <ThemeToggle animation={{ name: 'circle', reverse: true, duration: 800 }} />
 ```
 
-| Option     | Animations                                    | Description                                                                |
-| ---------- | --------------------------------------------- | -------------------------------------------------------------------------- |
-| `duration` | All except `fade` and `none`                  | The duration in milliseconds.                                              |
-| `easing`   | All except `fade` and `none`                  | The CSS easing function.                                                   |
-| `reverse`  | All except `blur`, `zoom`, `fade`, and `none` | Plays the animation backward: the shape closes over the old theme.         |
-| `origin`   | `sparkle`                                     | `"center"` (default) or `"pointer"`: the point where the animation starts. |
+| Option     | Animations                                                         | Description                                                                                                                                                        |
+| ---------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `duration` | All except `fade` and `none`                                       | The duration in milliseconds.                                                                                                                                      |
+| `easing`   | All except `fade` and `none`                                       | The CSS easing function.                                                                                                                                           |
+| `reverse`  | All except `blur`, `zoom`, `fade`, and `none`                      | Plays the animation backward: the shape closes over the old theme.                                                                                                 |
+| `origin`   | All except `sweep`, `wipe`, `diagonal`, `blur`, `fade`, and `none` | The point where the animation starts: `"pointer"` or `"center"` (of the page). The default is `"center"` for `sparkle` and `zoom`, and `"pointer"` for the others. |
 
 On the custom element, the `animation` attribute takes a name, or the object as JSON: `animation='{"name":"circle","reverse":true}'`.
 

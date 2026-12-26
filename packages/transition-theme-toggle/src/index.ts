@@ -7,11 +7,14 @@ export {
 export type {
   AnimationGeometry,
   AnimationLayerSpec,
+  AnimationOrigin,
   AnimationSpec,
   AnimationTimingOptions,
   RevealAnimationOptions,
+  ShapeAnimationOptions,
   SparkleAnimationOptions,
   TransitionAnimation,
+  ZoomAnimationOptions,
 } from './animations/types.ts'
 export {
   applyTheme,

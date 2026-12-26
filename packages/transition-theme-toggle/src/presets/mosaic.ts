@@ -1,8 +1,9 @@
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
   AnimationSpec,
-  RevealAnimationOptions,
+  ShapeAnimationOptions,
 } from '../animations/types.ts'
 
 const COLUMNS = 12
@@ -55,9 +56,13 @@ function getClipPath(cells: Cell[], size: number, progress: number): string {
 }
 
 export default function mosaic(
-  { width, height, x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: ShapeAnimationOptions,
 ): AnimationSpec {
+  const { width, height, x, y } = applyOrigin(
+    geometry,
+    config?.origin ?? 'pointer',
+  )
   const size = width / COLUMNS
   const cells = getCells(width, height, x, y, size)
 

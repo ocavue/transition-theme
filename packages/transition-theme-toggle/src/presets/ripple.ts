@@ -1,8 +1,9 @@
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
   AnimationSpec,
-  RevealAnimationOptions,
+  ShapeAnimationOptions,
 } from '../animations/types.ts'
 
 const gradientOffset = 0.7
@@ -13,9 +14,13 @@ function createMaskUrl(): string {
 }
 
 export default function ripple(
-  { width, height, x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: ShapeAnimationOptions,
 ): AnimationSpec {
+  const { width, height, x, y } = applyOrigin(
+    geometry,
+    config?.origin ?? 'pointer',
+  )
   const maskUrl = createMaskUrl()
   const maxRadius = Math.ceil(
     Math.hypot(Math.max(x, width - x), Math.max(y, height - y)) /

@@ -1,8 +1,9 @@
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
   AnimationSpec,
-  RevealAnimationOptions,
+  ShapeAnimationOptions,
 } from '../animations/types.ts'
 
 const SIDES = 6
@@ -18,9 +19,13 @@ function getHexagon(x: number, y: number, radius: number): string {
 }
 
 export default function hexagon(
-  { width, height, x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: ShapeAnimationOptions,
 ): AnimationSpec {
+  const { width, height, x, y } = applyOrigin(
+    geometry,
+    config?.origin ?? 'pointer',
+  )
   const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
   const maxRadius = Math.ceil(reach / Math.cos(Math.PI / SIDES))
 

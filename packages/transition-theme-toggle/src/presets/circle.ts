@@ -1,14 +1,19 @@
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
   AnimationSpec,
-  RevealAnimationOptions,
+  ShapeAnimationOptions,
 } from '../animations/types.ts'
 
 export default function circle(
-  { width, height, x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: ShapeAnimationOptions,
 ): AnimationSpec {
+  const { width, height, x, y } = applyOrigin(
+    geometry,
+    config?.origin ?? 'pointer',
+  )
   const maxRadius = Math.ceil(
     Math.hypot(Math.max(x, width - x), Math.max(y, height - y)),
   )

@@ -1,9 +1,10 @@
 import { createSvgMask, getMaskKeyframe } from '../animations/mask.ts'
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
   AnimationSpec,
-  RevealAnimationOptions,
+  ShapeAnimationOptions,
 } from '../animations/types.ts'
 
 const maskImage = /* @__PURE__ */ createSvgMask(
@@ -13,9 +14,13 @@ const maskImage = /* @__PURE__ */ createSvgMask(
 const INNER_RATIO = 0.6
 
 export default function heart(
-  { width, height, x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: ShapeAnimationOptions,
 ): AnimationSpec {
+  const { width, height, x, y } = applyOrigin(
+    geometry,
+    config?.origin ?? 'pointer',
+  )
   const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
   const maxSize = Math.ceil((2 * reach) / INNER_RATIO)
 

@@ -3,27 +3,29 @@ import type {
   AnimationSpec,
   AnimationTimingOptions,
   RevealAnimationOptions,
+  ShapeAnimationOptions,
   SparkleAnimationOptions,
   TransitionAnimation,
+  ZoomAnimationOptions,
 } from './types.ts'
 
 interface AnimationOptionsMap {
-  ripple: RevealAnimationOptions
-  circle: RevealAnimationOptions
-  mosaic: RevealAnimationOptions
+  ripple: ShapeAnimationOptions
+  circle: ShapeAnimationOptions
+  mosaic: ShapeAnimationOptions
   sweep: RevealAnimationOptions
   wipe: RevealAnimationOptions
   diagonal: RevealAnimationOptions
   blur: AnimationTimingOptions
-  zoom: AnimationTimingOptions
-  diamond: RevealAnimationOptions
-  hexagon: RevealAnimationOptions
-  square: RevealAnimationOptions
-  split: RevealAnimationOptions
-  scanline: RevealAnimationOptions
+  zoom: ZoomAnimationOptions
+  diamond: ShapeAnimationOptions
+  hexagon: ShapeAnimationOptions
+  square: ShapeAnimationOptions
+  split: ShapeAnimationOptions
+  scanline: ShapeAnimationOptions
   sparkle: SparkleAnimationOptions
-  heart: RevealAnimationOptions
-  clock: RevealAnimationOptions
+  heart: ShapeAnimationOptions
+  clock: ShapeAnimationOptions
 }
 
 type ConfigurableAnimationName = keyof AnimationOptionsMap

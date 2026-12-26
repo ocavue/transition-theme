@@ -66,14 +66,43 @@ export interface RevealAnimationOptions extends AnimationTimingOptions {
 }
 
 /**
+ * The point where an animation starts: the center of the page, or the point
+ * where the user triggered the toggle.
+ */
+export type AnimationOrigin = 'center' | 'pointer'
+
+/**
+ * The options of a built-in animation that grows a shape from a point.
+ */
+export interface ShapeAnimationOptions extends RevealAnimationOptions {
+  /**
+   * The point where the shape starts.
+   *
+   * @default "pointer"
+   */
+  origin?: AnimationOrigin
+}
+
+/**
  * The options of the `sparkle` animation.
  */
 export interface SparkleAnimationOptions extends RevealAnimationOptions {
   /**
-   * The point where the star starts: the center of the page, or the point
-   * where the user triggered the toggle.
+   * The point where the star starts.
    *
    * @default "center"
    */
-  origin?: 'center' | 'pointer'
+  origin?: AnimationOrigin
+}
+
+/**
+ * The options of the `zoom` animation.
+ */
+export interface ZoomAnimationOptions extends AnimationTimingOptions {
+  /**
+   * The point that the page zooms from.
+   *
+   * @default "center"
+   */
+  origin?: AnimationOrigin
 }
