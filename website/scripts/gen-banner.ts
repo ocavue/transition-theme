@@ -11,8 +11,15 @@ const OUTPUT = path.join(import.meta.dirname, '../public/banner.svg')
 const WIDTH = 1280
 const HEIGHT = 520
 const BLEED = 64
-const BUTTON = { x: 1056, y: 260, radius: 134 }
-const CODE = { x: 96, y: 412, size: 30.5 }
+const MARGIN = 64
+const DIAL_RADIUS = HEIGHT / 2 - MARGIN
+const BUTTON = {
+  x: WIDTH - MARGIN - DIAL_RADIUS,
+  y: HEIGHT / 2,
+  radius: DIAL_RADIUS - 47,
+}
+const PANEL = { x: MARGIN, y: 276, width: 696, height: 180, bar: 52 }
+const CODE = { x: 98, y: 402, size: 29 }
 const CODE_COLUMN = CODE.size * 0.6
 const WORD_X = CODE.x + 24 * CODE_COLUMN
 
@@ -457,24 +464,28 @@ function drawTicks(): string {
 }
 
 function drawStill(): string {
+  const { x, y, width, height, bar } = PANEL
+  const dots = [30, 54, 78].map(
+    (offset) => `<circle cx="${x + offset}" cy="${y + bar / 2}" r="7"/>`,
+  )
   return [
     `<path d="M0 0H${WIDTH}V${HEIGHT}H0Z" fill="var(--bg)"/>`,
-    '<rect x="64" y="292" width="756" height="164" rx="20" fill="var(--editor)" stroke="var(--line)" stroke-width="2"/>',
-    '<path d="M64 344H820" stroke="var(--line)" stroke-width="2"/>',
-    '<g fill="var(--dot)"><circle cx="94" cy="318" r="7"/><circle cx="118" cy="318" r="7"/><circle cx="142" cy="318" r="7"/></g>',
+    `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="20" fill="var(--editor)" stroke="var(--line)" stroke-width="2"/>`,
+    `<path d="M${x} ${y + bar}h${width}" stroke="var(--line)" stroke-width="2"/>`,
+    `<g fill="var(--dot)">${dots.join('')}</g>`,
     drawText('transition-theme', {
       font: SANS_BOLD,
-      size: 71.84,
-      x: 62.56,
-      y: 123.01,
+      size: 95.95,
+      x: 59.7,
+      y: 133,
       fill: 'ink',
       tracking: -0.05,
     }),
     drawText('Light and dark, beautifully animated.', {
       font: SANS,
-      size: 27,
-      x: 64,
-      y: 181.01,
+      size: 34,
+      x: 60.9,
+      y: 197,
       fill: 'soft',
       tracking: -0.01,
     }),
@@ -496,7 +507,7 @@ function drawTyped(): string {
 
 function drawButton(theme: Theme): string {
   const { x, y, radius } = BUTTON
-  const iconSize = 102
+  const iconSize = 114
   return `<circle class="shadow" cx="${x}" cy="${y + 28}" r="${round(radius * 1.37)}" fill="url(#shadow-${theme})"/><g class="button"><circle cx="${x}" cy="${y}" r="${radius}" fill="var(--edge)"/><circle cx="${x}" cy="${y}" r="${radius - 1.5}" fill="url(#face-${theme})"/><circle cx="${x}" cy="${y}" r="${radius - 3}" fill="none" stroke="var(--rim)" stroke-width="2"/><g transform="translate(${x - iconSize / 2} ${y - iconSize / 2}) scale(${iconSize / 24})" fill="none" stroke="var(--icon)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[theme]}</g></g>`
 }
 
