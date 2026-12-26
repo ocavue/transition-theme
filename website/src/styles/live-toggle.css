@@ -1,9 +1,9 @@
 .live-toggle {
   display: grid;
   place-items: center;
-  width: var(--size-control-lg);
-  height: var(--size-control-lg);
-  padding: calc((var(--size-control-lg) - var(--size-icon-lg)) / 2);
+  width: var(--size-control);
+  height: var(--size-control);
+  padding: calc((var(--size-control) - var(--size-icon-lg)) / 2);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   box-shadow: var(--shadow-raised);
