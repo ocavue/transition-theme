@@ -1,6 +1,6 @@
 ---
 name: transition-theme-toggle
-description: Add a light and dark theme toggle with an animated view transition to a web page, with the transition-theme-toggle npm package. Use when you add or change a theme toggle, dark mode, or a theme transition animation in an Astro, React, Preact, Vue, Solid, Svelte, or plain HTML project.
+description: Add a light and dark theme toggle with an animated view transition to a web page, with the transition-theme-toggle npm package. Use when you add or change a theme toggle, dark mode, or a theme transition animation in an Astro, React, Next.js, React Router, TanStack Start, Preact, Vue, Nuxt, Solid, Svelte, SvelteKit, or plain HTML project.
 ---
 
 # transition-theme-toggle
@@ -12,17 +12,27 @@ description: Add a light and dark theme toggle with an animated view transition 
 1. Install the package with the package manager of the project, for example `npm install transition-theme-toggle`.
 2. Find the framework of the project. Import from the entry of that framework:
 
-   | Framework      | Entry                            |
-   | -------------- | -------------------------------- |
-   | Astro          | `transition-theme-toggle/astro`  |
-   | React, Next.js | `transition-theme-toggle/react`  |
-   | Preact         | `transition-theme-toggle/preact` |
-   | Vue, Nuxt      | `transition-theme-toggle/vue`    |
-   | Solid          | `transition-theme-toggle/solid`  |
-   | Svelte         | `transition-theme-toggle/svelte` |
-   | No framework   | `transition-theme-toggle/web`    |
+   | Framework                                    | Entry                            |
+   | -------------------------------------------- | -------------------------------- |
+   | Astro                                        | `transition-theme-toggle/astro`  |
+   | React, Next.js, React Router, TanStack Start | `transition-theme-toggle/react`  |
+   | Preact                                       | `transition-theme-toggle/preact` |
+   | Vue, Nuxt                                    | `transition-theme-toggle/vue`    |
+   | Solid                                        | `transition-theme-toggle/solid`  |
+   | Svelte, SvelteKit                            | `transition-theme-toggle/svelte` |
+   | No framework                                 | `transition-theme-toggle/web`    |
 
-3. Render `ThemeScript` in the `<head>` of the root layout. It is an inline script that applies the theme before the first paint.
+3. Render `ThemeScript` in the `<head>` of the root layout. It is an inline script that applies the theme before the first paint. The file depends on the framework:
+
+   | Framework            | File                        | Instructions                                  |
+   | -------------------- | --------------------------- | --------------------------------------------- |
+   | Next.js App Router   | `app/layout.tsx`            | [Next.js App Router](#nextjs-app-router)      |
+   | Next.js Pages Router | `pages/_document.tsx`       | [Next.js Pages Router](#nextjs-pages-router)  |
+   | React Router         | `app/root.tsx`              | Use the React example in the `Layout` export. |
+   | TanStack Start       | `src/routes/__root.tsx`     | Use the React example in the shell component. |
+   | Nuxt                 | `app/app.vue`               | [Nuxt](#nuxt)                                 |
+   | SvelteKit            | `src/routes/+layout.svelte` | Use the Svelte example.                       |
+
 4. Render `ThemeToggle` where the button goes. Give it an `aria-label`. Put `ThemeIcon`, or your own content, inside it.
 5. Make the styles of the page follow the theme. See [Style the page](#style-the-page).
 
@@ -52,28 +62,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
+Keep the other elements that the framework puts in the document, such as `<Meta />`, `<HeadContent />`, and `<Scripts />`.
+
 The Preact, Solid, Vue, Svelte, and Astro entries export the same three components with the same props. Preact and Solid use the JSX above without `suppressHydrationWarning`.
-
-Vue:
-
-```vue
-<script setup lang="ts">
-import {
-  ThemeIcon,
-  ThemeScript,
-  ThemeToggle,
-} from 'transition-theme-toggle/vue'
-</script>
-
-<template>
-  <Head>
-    <ThemeScript />
-  </Head>
-  <ThemeToggle animation="ripple" aria-label="Toggle theme">
-    <ThemeIcon />
-  </ThemeToggle>
-</template>
-```
 
 Svelte:
 
@@ -130,6 +121,68 @@ No framework. The custom element has the `button` role and works with the keyboa
 
   registerCustomElement()
 </script>
+```
+
+### Next.js App Router
+
+`app/layout.tsx` is a Server Component. Export the components from a client file:
+
+```tsx
+// app/theme-toggle.tsx
+'use client'
+
+export {
+  ThemeIcon,
+  ThemeScript,
+  ThemeToggle,
+} from 'transition-theme-toggle/react'
+```
+
+Then use the React example in `app/layout.tsx`, and import the components from `./theme-toggle`.
+
+A Server Component cannot pass a function as a prop. For [your own animation](#write-your-own-animation), render `ThemeToggle` in a client component.
+
+### Next.js Pages Router
+
+Render `ThemeScript` in `pages/_document.tsx`. Render `ThemeToggle` in a page or in `pages/_app.tsx`, not in `pages/_document.tsx`:
+
+```tsx
+import { Head, Html, Main, NextScript } from 'next/document'
+import { ThemeScript } from 'transition-theme-toggle/react'
+
+export default function Document() {
+  return (
+    <Html lang="en">
+      <Head>
+        <ThemeScript />
+      </Head>
+      <body>
+        <Main />
+        <NextScript />
+      </body>
+    </Html>
+  )
+}
+```
+
+### Nuxt
+
+Add the script to the `<head>` with `useHead()` and `themeScript`. Do not use `ThemeScript` inside the `<Head>` component, because Nuxt renders it in the `<body>`:
+
+```vue
+<script setup lang="ts">
+import { themeScript } from 'transition-theme-toggle'
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
+
+useHead({ script: [{ innerHTML: themeScript }] })
+</script>
+
+<template>
+  <ThemeToggle animation="ripple" aria-label="Toggle theme">
+    <ThemeIcon />
+  </ThemeToggle>
+  <NuxtPage />
+</template>
 ```
 
 ## Style the page

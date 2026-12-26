@@ -65,6 +65,42 @@ Every framework has the same components. See the code for each one on the [websi
 | `transition-theme-toggle/web`    | `registerCustomElement` for `<transition-theme-toggle>`                  |
 | `transition-theme-toggle`        | `getTheme`, `getDisplayTheme`, `setTheme`, `toggleTheme`, ...            |
 
+### Next.js, Nuxt, and other frameworks
+
+Put the script in the file that renders the `<head>` of every page:
+
+| Framework            | File                        |
+| -------------------- | --------------------------- |
+| Next.js App Router   | `app/layout.tsx`            |
+| Next.js Pages Router | `pages/_document.tsx`       |
+| React Router         | `app/root.tsx`              |
+| TanStack Start       | `src/routes/__root.tsx`     |
+| Nuxt                 | `app/app.vue`               |
+| SvelteKit            | `src/routes/+layout.svelte` |
+
+In the Next.js App Router, export the components from a client file. Then import them from that file in `app/layout.tsx`:
+
+```tsx
+// app/theme-toggle.tsx
+'use client'
+
+export {
+  ThemeIcon,
+  ThemeScript,
+  ThemeToggle,
+} from 'transition-theme-toggle/react'
+```
+
+In Nuxt, add the script with `useHead()` instead of `ThemeScript`:
+
+```vue
+<script setup lang="ts">
+import { themeScript } from 'transition-theme-toggle'
+
+useHead({ script: [{ innerHTML: themeScript }] })
+</script>
+```
+
 ## How it works
 
 - **Two values.** The _theme_ is what the user prefers: `"light"`, `"dark"`, or `"system"` (default). The _display theme_ is what the page shows: `"light"` or `"dark"`.
