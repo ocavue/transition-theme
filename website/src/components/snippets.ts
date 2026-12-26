@@ -71,14 +71,38 @@ const astro: Template = ({ name, preset }) => [
 </html>`,
 ]
 
-function jsx(entry: string, htmlAttributes: string): Template {
+const react: Template = ({ name, preset }) => [
+  !preset && `'use client'\n`,
+  `import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/react'`,
+  !preset && `\nimport { ${name} } from './${name}'`,
+  `
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+      </head>
+      <body>`,
+  preset
+    ? `        <ThemeToggle animation="${name}" aria-label="Toggle theme">`
+    : `        <ThemeToggle animation={${name}} aria-label="Toggle theme">`,
+  `          <ThemeIcon />
+        </ThemeToggle>
+        {children}
+      </body>
+    </html>
+  )
+}`,
+]
+
+function jsx(entry: string): Template {
   return ({ name, preset }) => [
     `import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/${entry}'`,
     !preset && `\nimport { ${name} } from './${name}'`,
     `
 export default function Layout() {
   return (
-    <html lang="en"${htmlAttributes}>
+    <html lang="en">
       <head>
         <ThemeScript />
       </head>
@@ -97,14 +121,14 @@ export default function Layout() {
 
 const vue: Template = ({ name, preset }) => [
   `<script setup lang="ts">
-import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/vue'`,
+import { themeScript } from 'transition-theme-toggle'
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'`,
   !preset && `\nimport { ${name} } from './${name}'`,
-  `</script>
+  `
+useHead({ script: [{ innerHTML: themeScript }] })
+</script>
 
-<template>
-  <Head>
-    <ThemeScript />
-  </Head>`,
+<template>`,
   preset
     ? `  <ThemeToggle animation="${name}" aria-label="Toggle theme">`
     : `  <ThemeToggle :animation="${name}" aria-label="Toggle theme">`,
@@ -161,13 +185,13 @@ export const snippets: Snippet[] = [
     id: 'react',
     name: 'React',
     lang: 'tsx',
-    lines: mergeAnimations(jsx('react', ' suppressHydrationWarning')),
+    lines: mergeAnimations(react),
   },
   {
     id: 'preact',
     name: 'Preact',
     lang: 'tsx',
-    lines: mergeAnimations(jsx('preact', '')),
+    lines: mergeAnimations(jsx('preact')),
   },
   {
     id: 'vue',
@@ -179,7 +203,7 @@ export const snippets: Snippet[] = [
     id: 'solid',
     name: 'Solid',
     lang: 'tsx',
-    lines: mergeAnimations(jsx('solid', '')),
+    lines: mergeAnimations(jsx('solid')),
   },
   {
     id: 'svelte',
