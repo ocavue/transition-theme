@@ -17,6 +17,7 @@ import { SITE_DESCRIPTION, SITE_NAME } from '../site.ts'
     <title>{SITE_NAME}</title>
     <meta name="description" content={SITE_DESCRIPTION} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <Font cssVariable="--font-geist" preload />
     <Font cssVariable="--font-geist-mono" preload />
     <ThemeScript />
