@@ -12,6 +12,14 @@ A light and dark theme toggle with animated [view transitions](https://developer
 - **No flash on load.** The theme applies before the first paint.
 - **Follows the system theme** until the user picks one, then remembers the choice.
 
+## Let an AI agent do it
+
+Give your agent this prompt:
+
+```text
+Read https://transition-theme-toggle.ocavue.com/llms.txt and add a light and dark theme toggle to this project with transition-theme-toggle.
+```
+
 ## Install
 
 ```bash
@@ -23,7 +31,7 @@ npm install transition-theme-toggle
 Put the theme script in the `<head>`, and a `ThemeToggle` anywhere on the page. Pick your framework:
 
 <details>
-<summary><b>React</b></summary>
+<summary><b>React (Vite)</b></summary>
 
 `src/App.tsx`:
 
@@ -190,7 +198,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 </details>
 
 <details>
-<summary><b>Vue</b></summary>
+<summary><b>Vue (Vite)</b></summary>
 
 `src/App.vue`:
 
@@ -250,7 +258,7 @@ useHead({ script: [{ innerHTML: themeScript }] })
 </details>
 
 <details>
-<summary><b>Svelte</b></summary>
+<summary><b>Svelte (Vite)</b></summary>
 
 `src/App.svelte`:
 
@@ -335,7 +343,7 @@ import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/ast
 </details>
 
 <details>
-<summary><b>Preact</b></summary>
+<summary><b>Preact (Vite)</b></summary>
 
 `src/App.tsx`:
 
@@ -372,7 +380,7 @@ export default defineConfig({
 </details>
 
 <details>
-<summary><b>Solid</b></summary>
+<summary><b>Solid (Vite)</b></summary>
 
 `src/App.tsx`:
 
@@ -425,16 +433,7 @@ export default defineConfig({
 </script>
 ```
 
-</details>
-
-<details>
-<summary><b>Let an AI agent do it</b></summary>
-
-Give your agent this prompt:
-
-```text
-Read https://transition-theme-toggle.ocavue.com/llms.txt and add a light and dark theme toggle to this project with transition-theme-toggle.
-```
+To prevent a flash on load, also add `themeScript` to the `<head>`. The React (Vite) example shows how.
 
 </details>
 
@@ -457,7 +456,7 @@ Use `.dark` or `[data-theme='dark']` in your CSS:
 }
 ```
 
-With Tailwind CSS, point the `dark:` variant at the class:
+In Tailwind CSS, `dark:` follows the system theme by default. Add this line to make it follow the toggle:
 
 ```css
 @custom-variant dark (&:where(.dark, .dark *));
