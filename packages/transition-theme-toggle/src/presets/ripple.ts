@@ -2,7 +2,7 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
@@ -15,7 +15,7 @@ function createMaskUrl(): string {
 
 export default function ripple(
   geometry: AnimationGeometry,
-  config?: AnimationOptions<'ripple'>,
+  config?: BuiltinAnimationOptions<'ripple'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

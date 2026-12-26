@@ -3,7 +3,7 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
@@ -15,7 +15,7 @@ const INNER_RATIO = 0.6
 
 export default function heart(
   geometry: AnimationGeometry,
-  config?: AnimationOptions<'heart'>,
+  config?: BuiltinAnimationOptions<'heart'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

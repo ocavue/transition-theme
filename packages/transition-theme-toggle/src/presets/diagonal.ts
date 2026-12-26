@@ -1,13 +1,13 @@
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
 export default function diagonal(
   { width, height, x, y }: AnimationGeometry,
-  config?: AnimationOptions<'diagonal'>,
+  config?: BuiltinAnimationOptions<'diagonal'>,
 ): AnimationSpec {
   const left = x < width / 2
   const top = y < height / 2

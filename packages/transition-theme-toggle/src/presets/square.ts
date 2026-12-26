@@ -2,13 +2,13 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
 export default function square(
   geometry: AnimationGeometry,
-  config?: AnimationOptions<'square'>,
+  config?: BuiltinAnimationOptions<'square'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

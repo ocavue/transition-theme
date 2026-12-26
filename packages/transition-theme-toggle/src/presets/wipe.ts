@@ -1,13 +1,13 @@
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
 export default function wipe(
   { width, x }: AnimationGeometry,
-  config?: AnimationOptions<'wipe'>,
+  config?: BuiltinAnimationOptions<'wipe'>,
 ): AnimationSpec {
   const fromLeft = x < width / 2
 

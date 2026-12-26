@@ -171,7 +171,7 @@ export type AnimationName = AnimationConfig['name']
  *
  * @internal
  */
-export type AnimationOptions<Name extends AnimationName> = Omit<
+export type BuiltinAnimationOptions<Name extends AnimationName> = Omit<
   Extract<AnimationConfig, { name: Name }>,
   'name'
 >

@@ -2,13 +2,13 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
 export default function scanline(
   geometry: AnimationGeometry,
-  config?: AnimationOptions<'scanline'>,
+  config?: BuiltinAnimationOptions<'scanline'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

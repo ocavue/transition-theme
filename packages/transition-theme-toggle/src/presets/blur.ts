@@ -1,12 +1,12 @@
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
 export default function blur(
   _geometry: AnimationGeometry,
-  config?: AnimationOptions<'blur'>,
+  config?: BuiltinAnimationOptions<'blur'>,
 ): AnimationSpec {
   const duration = config?.duration ?? 400
   const easing = config?.easing ?? 'ease-in-out'

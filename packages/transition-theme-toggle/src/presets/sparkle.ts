@@ -3,7 +3,7 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
@@ -15,7 +15,7 @@ const INNER_RATIO = 0.35
 
 export default function sparkle(
   geometry: AnimationGeometry,
-  config?: AnimationOptions<'sparkle'>,
+  config?: BuiltinAnimationOptions<'sparkle'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

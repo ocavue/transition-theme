@@ -1,13 +1,13 @@
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
 export default function sweep(
   { width, x }: AnimationGeometry,
-  config?: AnimationOptions<'sweep'>,
+  config?: BuiltinAnimationOptions<'sweep'>,
 ): AnimationSpec {
   const fromLeft = x < width / 2
   const feather = width / 3

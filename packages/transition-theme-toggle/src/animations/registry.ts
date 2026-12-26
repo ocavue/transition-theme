@@ -2,14 +2,14 @@ import type {
   AnimationConfig,
   AnimationGeometry,
   AnimationName,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
   TransitionAnimation,
 } from './types.ts'
 
 type PresetAnimation<Name extends AnimationName> = (
   geometry: AnimationGeometry,
-  config?: AnimationOptions<Name>,
+  config?: BuiltinAnimationOptions<Name>,
 ) => AnimationSpec
 
 const loaders: {

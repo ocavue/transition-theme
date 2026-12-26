@@ -2,7 +2,7 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
@@ -10,7 +10,7 @@ const STEPS = 60
 
 export default function clock(
   geometry: AnimationGeometry,
-  config?: AnimationOptions<'clock'>,
+  config?: BuiltinAnimationOptions<'clock'>,
 ): AnimationSpec {
   const { x, y } = applyOrigin(geometry, config?.origin ?? 'pointer')
   const frames = Array.from({ length: STEPS + 1 }, (_, i) => ({

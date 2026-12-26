@@ -1,13 +1,13 @@
 import { applyOrigin } from '../animations/origin.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
 export default function zoom(
   geometry: AnimationGeometry,
-  config?: AnimationOptions<'zoom'>,
+  config?: BuiltinAnimationOptions<'zoom'>,
 ): AnimationSpec {
   const { x, y } = applyOrigin(geometry, config?.origin ?? 'center')
   const transformOrigin = `${x}px ${y}px`

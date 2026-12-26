@@ -2,7 +2,7 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
-  AnimationOptions,
+  BuiltinAnimationOptions,
   AnimationSpec,
 } from '../animations/types.ts'
 
@@ -20,7 +20,7 @@ function getHexagon(x: number, y: number, radius: number): string {
 
 export default function hexagon(
   geometry: AnimationGeometry,
-  config?: AnimationOptions<'hexagon'>,
+  config?: BuiltinAnimationOptions<'hexagon'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,
