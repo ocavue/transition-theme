@@ -1,5 +1,5 @@
 {
-  "name": "transition-theme-toggle-monorepo",
+  "name": "transition-theme-monorepo",
   "type": "module",
   "private": true,
   "packageManager": "pnpm@12.30.1",

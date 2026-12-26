@@ -11,7 +11,7 @@ function openVueToggle({ name, exportName, preset }: AnimationInfo): string {
 
 export const vueApp: Template = (animation) => [
   `<script setup lang="ts">
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'`,
+import { ThemeIcon, ThemeToggle } from 'transition-theme/vue'`,
   !animation.preset && ``,
   importAnimation(animation),
   `</script>
@@ -25,8 +25,8 @@ import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'`,
 
 export const nuxtApp: Template = (animation) => [
   `<script setup lang="ts">
-import { themeScript } from 'transition-theme-toggle'
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
+import { themeScript } from 'transition-theme'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/vue'
 `,
   importAnimation(animation),
   !animation.preset && ``,

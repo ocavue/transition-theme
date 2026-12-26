@@ -2,7 +2,7 @@
   import {
     getThemeScriptHtml,
     type ThemeScriptProps,
-  } from 'transition-theme-toggle/svelte/internal'
+  } from 'transition-theme/svelte/internal'
 
   let { nonce }: ThemeScriptProps = $props()
 </script>

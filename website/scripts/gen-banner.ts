@@ -462,7 +462,7 @@ function drawStill(): string {
     '<rect x="64" y="292" width="756" height="164" rx="20" fill="var(--editor)" stroke="var(--line)" stroke-width="2"/>',
     '<path d="M64 344H820" stroke="var(--line)" stroke-width="2"/>',
     '<g fill="var(--dot)"><circle cx="94" cy="318" r="7"/><circle cx="118" cy="318" r="7"/><circle cx="142" cy="318" r="7"/></g>',
-    drawText('transition-theme-toggle', {
+    drawText('transition-theme', {
       font: SANS_BOLD,
       size: 71.84,
       x: 62.56,
@@ -573,7 +573,7 @@ function drawBanner(): string {
     `<g id="still">${drawStill()}</g>`,
   ]
   const title =
-    'transition-theme-toggle: the page changes between the light and the dark theme with eight different animations'
+    'transition-theme: the page changes between the light and the dark theme with eight different animations'
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" role="img" aria-label="${title}">`,

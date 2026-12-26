@@ -1,7 +1,4 @@
-import type {
-  AnimationGeometry,
-  AnimationLayerSpec,
-} from 'transition-theme-toggle'
+import type { AnimationGeometry, AnimationLayerSpec } from 'transition-theme'
 
 import { previewAnimations } from '../animations/previews.ts'
 

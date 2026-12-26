@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro'
 
-import skill from '../../../packages/transition-theme-toggle/skills/transition-theme-toggle/SKILL.md?raw'
+import skill from '../../../packages/transition-theme/skills/transition-theme/SKILL.md?raw'
 
 const FRONTMATTER = /^---\n[\s\S]*?\n---\n+/
 

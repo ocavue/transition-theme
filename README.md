@@ -1,1 +1,1 @@
-packages/transition-theme-toggle/README.md
+packages/transition-theme/README.md

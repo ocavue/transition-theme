@@ -1,4 +1,4 @@
-import type { TransitionAnimation } from 'transition-theme-toggle'
+import type { TransitionAnimation } from 'transition-theme'
 
 import { glitch } from './glitch.ts'
 import { shigureUi } from './shigure-ui.ts'

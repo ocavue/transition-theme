@@ -1,7 +1,7 @@
 import { importAnimation, openToggle, type Template } from './lines.ts'
 
 export const nextLayout: Template = () => [
-  `import { ThemeScript } from 'transition-theme-toggle/react'
+  `import { ThemeScript } from 'transition-theme/react'
 
 import { ThemeButton } from './theme-button'
 
@@ -23,7 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 export const nextButton: Template = (animation) => [
   `'use client'
 
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/react'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/react'
 `,
   importAnimation(animation),
   !animation.preset && ``,
@@ -38,7 +38,7 @@ import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/react'
 
 export const reactRouterRoot: Template = (animation) => [
   `import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
-import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/react'
+import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/react'
 `,
   importAnimation(animation),
   !animation.preset && ``,
@@ -69,7 +69,7 @@ export default function App() {
 
 export const tanstackRoot: Template = (animation) => [
   `import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/react'
+import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/react'
 `,
   importAnimation(animation, '..'),
   !animation.preset && ``,

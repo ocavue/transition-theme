@@ -4,7 +4,7 @@
 
 A light and dark theme toggle with animated transitions, for Astro.
 
-**[See the demos and examples →](https://transition-theme-toggle.ocavue.com)**
+**[See the demos and examples →](https://transition-theme.ocavue.com)**
 
 ## Installation
 

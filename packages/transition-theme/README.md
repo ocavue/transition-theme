@@ -1,12 +1,12 @@
-# transition-theme-toggle
+# transition-theme
 
-[![NPM version](https://img.shields.io/npm/v/transition-theme-toggle?color=a1b858&label=)](https://www.npmjs.com/package/transition-theme-toggle)
+[![NPM version](https://img.shields.io/npm/v/transition-theme?color=a1b858&label=)](https://www.npmjs.com/package/transition-theme)
 
 A light and dark theme toggle with animated [view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API), for Astro, React, Preact, Vue, Solid, Svelte, and plain HTML.
 
-[![The page changes between the light and the dark theme with eight different animations](https://transition-theme-toggle.ocavue.com/banner.svg)](https://transition-theme-toggle.ocavue.com)
+[![The page changes between the light and the dark theme with eight different animations](https://transition-theme.ocavue.com/banner.svg)](https://transition-theme.ocavue.com)
 
-**[Try every animation →](https://transition-theme-toggle.ocavue.com)**
+**[Try every animation →](https://transition-theme.ocavue.com)**
 
 - **18 animations**, loaded on demand. Or write your own.
 - **No flash on load.** The theme applies before the first paint.
@@ -17,15 +17,15 @@ A light and dark theme toggle with animated [view transitions](https://developer
 Copy this prompt and give it to your coding agent:
 
 ```text
-Read https://transition-theme-toggle.ocavue.com/llms.txt
+Read https://transition-theme.ocavue.com/llms.txt
 and add a light and dark theme toggle to my website
-with npm package `transition-theme-toggle`.
+with npm package `transition-theme`.
 ```
 
 ## Install
 
 ```bash
-npm install transition-theme-toggle
+npm install transition-theme
 ```
 
 ## Usage
@@ -38,7 +38,7 @@ Put the theme script in the `<head>`, and a `ThemeToggle` anywhere on the page. 
 `src/App.tsx`:
 
 ```tsx
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/react'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/react'
 
 export default function App() {
   return (
@@ -53,7 +53,7 @@ export default function App() {
 
 ```ts
 import react from '@vitejs/plugin-react'
-import { themeScript } from 'transition-theme-toggle'
+import { themeScript } from 'transition-theme'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -75,11 +75,7 @@ export default defineConfig({
 `app/layout.tsx`:
 
 ```tsx
-import {
-  ThemeIcon,
-  ThemeScript,
-  ThemeToggle,
-} from 'transition-theme-toggle/react'
+import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/react'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -104,7 +100,7 @@ With the Pages Router, put `ThemeScript` in `pages/_document.tsx`, and `ThemeTog
 
 ```tsx
 import { Head, Html, Main, NextScript } from 'next/document'
-import { ThemeScript } from 'transition-theme-toggle/react'
+import { ThemeScript } from 'transition-theme/react'
 
 export default function Document() {
   return (
@@ -130,11 +126,7 @@ export default function Document() {
 
 ```tsx
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
-import {
-  ThemeIcon,
-  ThemeScript,
-  ThemeToggle,
-} from 'transition-theme-toggle/react'
+import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/react'
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -170,11 +162,7 @@ export default function App() {
 
 ```tsx
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-import {
-  ThemeIcon,
-  ThemeScript,
-  ThemeToggle,
-} from 'transition-theme-toggle/react'
+import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/react'
 
 export const Route = createRootRoute({ shellComponent: RootDocument })
 
@@ -206,7 +194,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 
 ```vue
 <script setup lang="ts">
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/vue'
 </script>
 
 <template>
@@ -220,7 +208,7 @@ import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
 
 ```ts
 import vue from '@vitejs/plugin-vue'
-import { themeScript } from 'transition-theme-toggle'
+import { themeScript } from 'transition-theme'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -243,8 +231,8 @@ export default defineConfig({
 
 ```vue
 <script setup lang="ts">
-import { themeScript } from 'transition-theme-toggle'
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
+import { themeScript } from 'transition-theme'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/vue'
 
 useHead({ script: [{ innerHTML: themeScript }] })
 </script>
@@ -266,7 +254,7 @@ useHead({ script: [{ innerHTML: themeScript }] })
 
 ```svelte
 <script lang="ts">
-  import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/svelte'
+  import { ThemeIcon, ThemeToggle } from 'transition-theme/svelte'
 </script>
 
 <ThemeToggle animation="ripple" aria-label="Toggle theme">
@@ -278,7 +266,7 @@ useHead({ script: [{ innerHTML: themeScript }] })
 
 ```ts
 import { svelte } from '@sveltejs/vite-plugin-svelte'
-import { themeScript } from 'transition-theme-toggle'
+import { themeScript } from 'transition-theme'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -301,7 +289,7 @@ export default defineConfig({
 
 ```svelte
 <script lang="ts">
-  import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/svelte'
+  import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/svelte'
 
   let { children } = $props()
 </script>
@@ -326,7 +314,7 @@ export default defineConfig({
 
 ```astro
 ---
-import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/astro'
+import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/astro'
 ---
 
 <html lang="en">
@@ -350,7 +338,7 @@ import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/ast
 `src/App.tsx`:
 
 ```tsx
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/preact'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/preact'
 
 export default function App() {
   return (
@@ -365,7 +353,7 @@ export default function App() {
 
 ```ts
 import preact from '@preact/preset-vite'
-import { themeScript } from 'transition-theme-toggle'
+import { themeScript } from 'transition-theme'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -387,7 +375,7 @@ export default defineConfig({
 `src/App.tsx`:
 
 ```tsx
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/solid'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/solid'
 
 export default function App() {
   return (
@@ -402,7 +390,7 @@ export default function App() {
 
 ```ts
 import solid from '@solidjs/vite-plugin'
-import { themeScript } from 'transition-theme-toggle'
+import { themeScript } from 'transition-theme'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -429,7 +417,7 @@ export default defineConfig({
 </transition-theme-toggle>
 
 <script type="module">
-  import { registerCustomElement } from 'transition-theme-toggle/web'
+  import { registerCustomElement } from 'transition-theme/web'
 
   registerCustomElement()
 </script>
@@ -438,7 +426,7 @@ export default defineConfig({
 `vite.config.ts`:
 
 ```ts
-import { themeScript } from 'transition-theme-toggle'
+import { themeScript } from 'transition-theme'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
@@ -500,7 +488,7 @@ Then show one icon in each theme:
 
 ## Animations
 
-Set the `animation` prop to a name. [Try them all →](https://transition-theme-toggle.ocavue.com)
+Set the `animation` prop to a name. [Try them all →](https://transition-theme.ocavue.com)
 
 A browser without view transitions changes the theme at once.
 
@@ -553,7 +541,7 @@ Pass an object to change how an animation plays:
 Return [`Element.animate()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate) keyframes for the `old` theme, the `new` theme, or both:
 
 ```tsx
-import type { TransitionAnimation } from 'transition-theme-toggle'
+import type { TransitionAnimation } from 'transition-theme'
 
 const drop: TransitionAnimation = ({ width, height, x, y }) => ({
   new: {
@@ -584,7 +572,7 @@ const drop: TransitionAnimation = ({ width, height, x, y }) => ({
 React and Preact:
 
 ```tsx
-import { useDisplayTheme, useTheme } from 'transition-theme-toggle/react'
+import { useDisplayTheme, useTheme } from 'transition-theme/react'
 
 function ThemeStatus() {
   const theme = useTheme()
@@ -601,7 +589,7 @@ Vue:
 
 ```vue
 <script setup lang="ts">
-import { useDisplayTheme, useTheme } from 'transition-theme-toggle/vue'
+import { useDisplayTheme, useTheme } from 'transition-theme/vue'
 
 const theme = useTheme()
 const displayTheme = useDisplayTheme()
@@ -616,7 +604,7 @@ Svelte:
 
 ```svelte
 <script lang="ts">
-  import { useDisplayTheme, useTheme } from 'transition-theme-toggle/svelte'
+  import { useDisplayTheme, useTheme } from 'transition-theme/svelte'
 
   const theme = useTheme()
   const displayTheme = useDisplayTheme()
@@ -628,7 +616,7 @@ Svelte:
 Solid:
 
 ```tsx
-import { useDisplayTheme, useTheme } from 'transition-theme-toggle/solid'
+import { useDisplayTheme, useTheme } from 'transition-theme/solid'
 
 function ThemeStatus() {
   const theme = useTheme()
@@ -648,7 +636,7 @@ import {
   getDisplayTheme,
   getTheme,
   subscribeThemeChange,
-} from 'transition-theme-toggle'
+} from 'transition-theme'
 
 const unsubscribe = subscribeThemeChange(() => {
   console.log(getTheme(), getDisplayTheme())
@@ -669,7 +657,7 @@ import {
   setThemeAt,
   toggleTheme,
   toggleThemeAt,
-} from 'transition-theme-toggle'
+} from 'transition-theme'
 
 // Change the theme at once
 setTheme('system')
@@ -701,7 +689,7 @@ Pass a nonce to the inline script:
 Or allow it by its hash:
 
 ```ts
-import { themeScriptHash } from 'transition-theme-toggle'
+import { themeScriptHash } from 'transition-theme'
 
 const policy = `script-src 'self' '${themeScriptHash}'`
 ```

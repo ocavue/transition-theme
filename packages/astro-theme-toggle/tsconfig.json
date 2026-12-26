@@ -6,7 +6,7 @@
   },
   "references": [
     {
-      "path": "../transition-theme-toggle/tsconfig.json"
+      "path": "../transition-theme/tsconfig.json"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import type { Theme } from 'transition-theme-toggle'
+import type { Theme } from 'transition-theme'
 
 import type { IconName } from './icons.ts'
 

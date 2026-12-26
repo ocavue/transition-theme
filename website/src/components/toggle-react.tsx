@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/react'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/react'
 
 import {
   getSelectedAnimation,

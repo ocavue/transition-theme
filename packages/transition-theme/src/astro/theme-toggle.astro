@@ -1,6 +1,6 @@
 ---
-import { stringifyAnimation } from 'transition-theme-toggle/astro/internal/client'
-import type { ThemeToggleProps } from 'transition-theme-toggle/astro/internal/props'
+import { stringifyAnimation } from 'transition-theme/astro/internal/client'
+import type { ThemeToggleProps } from 'transition-theme/astro/internal/props'
 
 export type Props = ThemeToggleProps
 
@@ -12,7 +12,7 @@ const { animation, ...props }: Props = Astro.props
 </button>
 
 <script>
-  import { registerThemeToggles } from 'transition-theme-toggle/astro/internal/client'
+  import { registerThemeToggles } from 'transition-theme/astro/internal/client'
 
   registerThemeToggles()
 </script>

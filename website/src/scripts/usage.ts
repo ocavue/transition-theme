@@ -1,5 +1,5 @@
-import { handleToggleClick } from 'transition-theme-toggle'
-import type { ThemeToggleElement } from 'transition-theme-toggle/web'
+import { handleToggleClick } from 'transition-theme'
+import type { ThemeToggleElement } from 'transition-theme/web'
 
 import {
   getSelectedAnimation,

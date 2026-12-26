@@ -1,4 +1,4 @@
-import type { AnimationSpec } from 'transition-theme-toggle'
+import type { AnimationSpec } from 'transition-theme'
 
 const still = { opacity: 1, mixBlendMode: 'normal' }
 

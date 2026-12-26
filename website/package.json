@@ -1,5 +1,5 @@
 {
-  "name": "transition-theme-toggle-website",
+  "name": "transition-theme-website",
   "type": "module",
   "version": "0.0.0",
   "private": true,
@@ -22,7 +22,7 @@
     "react-dom": "^19.3.1",
     "solid-js": "^2.0.6",
     "svelte": "^5.63.0",
-    "transition-theme-toggle": "workspace:*",
+    "transition-theme": "workspace:*",
     "vue": "^3.5.48"
   },
   "devDependencies": {

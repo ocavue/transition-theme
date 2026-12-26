@@ -209,9 +209,9 @@ importers:
 
   packages/astro-theme-toggle:
     dependencies:
-      transition-theme-toggle:
+      transition-theme:
         specifier: workspace:^
-        version: link:../transition-theme-toggle
+        version: link:../transition-theme
     devDependencies:
       '@ocavue/tsconfig':
         specifier: ^0.7.1
@@ -223,7 +223,7 @@ importers:
         specifier: ^0.23.12
         version: 0.23.12(typescript@6.0.3)
 
-  packages/transition-theme-toggle:
+  packages/transition-theme:
     devDependencies:
       '@ocavue/tsconfig':
         specifier: ^0.7.1
@@ -258,6 +258,8 @@ importers:
       vue:
         specifier: ^3.5.48
         version: 3.5.48(typescript@6.0.3)
+
+  packages/transition-theme-toggle: {}
 
   website:
     dependencies:
@@ -297,9 +299,9 @@ importers:
       svelte:
         specifier: ^5.63.0
         version: 5.63.0(@typescript-eslint/types@8.77.0)
-      transition-theme-toggle:
+      transition-theme:
         specifier: workspace:*
-        version: link:../packages/transition-theme-toggle
+        version: link:../packages/transition-theme
       vue:
         specifier: ^3.5.48
         version: 3.5.48(typescript@6.0.3)

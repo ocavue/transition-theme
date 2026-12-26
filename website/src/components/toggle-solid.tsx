@@ -1,7 +1,7 @@
 /** @jsxImportSource @solidjs/web */
 
 import { createSignal, onSettled } from 'solid-js'
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/solid'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/solid'
 
 import {
   getSelectedAnimation,

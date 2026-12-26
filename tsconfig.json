@@ -5,7 +5,7 @@
       "path": "./packages/astro-theme-toggle/tsconfig.json"
     },
     {
-      "path": "./packages/transition-theme-toggle/tsconfig.json"
+      "path": "./packages/transition-theme/tsconfig.json"
     },
     {
       "path": "./website/tsconfig.json"

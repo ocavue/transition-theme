@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/svelte'
+  import { ThemeIcon, ThemeToggle } from 'transition-theme/svelte'
 
   import {
     getSelectedAnimation,

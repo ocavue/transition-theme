@@ -1,4 +1,4 @@
-import type { AnimationInput } from 'transition-theme-toggle'
+import type { AnimationInput } from 'transition-theme'
 
 import { customAnimations } from '../animations/index.ts'
 import { ANIMATIONS, DEFAULT_ANIMATION } from '../components/animations.ts'

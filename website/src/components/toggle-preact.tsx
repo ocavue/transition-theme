@@ -1,7 +1,7 @@
 /** @jsxImportSource preact */
 
 import { useEffect, useState } from 'preact/hooks'
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/preact'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/preact'
 
 import {
   getSelectedAnimation,

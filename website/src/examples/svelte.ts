@@ -9,7 +9,7 @@ function importInScript(animation: AnimationInfo): string | false {
 
 export const svelteApp: Template = (animation) => [
   `<script lang="ts">
-  import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/svelte'`,
+  import { ThemeIcon, ThemeToggle } from 'transition-theme/svelte'`,
   importInScript(animation),
   `</script>
 `,
@@ -20,7 +20,7 @@ export const svelteApp: Template = (animation) => [
 
 export const svelteKitLayout: Template = (animation) => [
   `<script lang="ts">
-  import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/svelte'`,
+  import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/svelte'`,
   importInScript(animation),
   `
   let { children } = $props()

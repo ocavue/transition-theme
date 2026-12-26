@@ -3,7 +3,7 @@
     themeIconAttributes,
     themeIconHtml,
     type ThemeIconProps,
-  } from 'transition-theme-toggle/svelte/internal'
+  } from 'transition-theme/svelte/internal'
 
   let props: ThemeIconProps = $props()
 </script>

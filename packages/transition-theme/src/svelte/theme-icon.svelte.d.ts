@@ -1,5 +1,5 @@
 import type { Component } from 'svelte'
-import type { ThemeIconProps } from 'transition-theme-toggle/svelte/internal'
+import type { ThemeIconProps } from 'transition-theme/svelte/internal'
 
 /**
  * Renders an `<svg>` element that shows a sun in the light theme and a moon in
