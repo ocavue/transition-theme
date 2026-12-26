@@ -1,14 +1,19 @@
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
+  BuiltinAnimationOptions,
   AnimationSpec,
-  RevealAnimationOptions,
 } from '../animations/types.ts'
 
 export default function scanline(
-  { width, height, x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: BuiltinAnimationOptions<'scanline'>,
 ): AnimationSpec {
+  const { width, height, x, y } = applyOrigin(
+    geometry,
+    config?.origin ?? 'pointer',
+  )
   const right = width - x
   const bottom = height - y
 

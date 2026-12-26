@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'astro/types'
 
-import type { AnimationConfig, AnimationName } from '../animations/registry.ts'
+import type { AnimationConfig, AnimationName } from '../animations/types.ts'
 
 export type ThemeToggleProps = HTMLAttributes<'button'> & {
   /**

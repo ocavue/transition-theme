@@ -1,16 +1,18 @@
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
+  BuiltinAnimationOptions,
   AnimationSpec,
-  RevealAnimationOptions,
 } from '../animations/types.ts'
 
 const STEPS = 60
 
 export default function clock(
-  { x, y }: AnimationGeometry,
-  config?: RevealAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: BuiltinAnimationOptions<'clock'>,
 ): AnimationSpec {
+  const { x, y } = applyOrigin(geometry, config?.origin ?? 'pointer')
   const frames = Array.from({ length: STEPS + 1 }, (_, i) => ({
     maskImage: `conic-gradient(at ${x}px ${y}px, #000 ${(i / STEPS) * 360}deg, #0000 0)`,
   }))

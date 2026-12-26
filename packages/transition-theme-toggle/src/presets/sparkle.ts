@@ -1,9 +1,10 @@
 import { createSvgMask, getMaskKeyframe } from '../animations/mask.ts'
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
+  BuiltinAnimationOptions,
   AnimationSpec,
-  SparkleAnimationOptions,
 } from '../animations/types.ts'
 
 const maskImage = /* @__PURE__ */ createSvgMask(
@@ -13,12 +14,13 @@ const maskImage = /* @__PURE__ */ createSvgMask(
 const INNER_RATIO = 0.35
 
 export default function sparkle(
-  { width, height, x: clientX, y: clientY }: AnimationGeometry,
-  config?: SparkleAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: BuiltinAnimationOptions<'sparkle'>,
 ): AnimationSpec {
-  const centered = (config?.origin ?? 'center') === 'center'
-  const x = centered ? width / 2 : clientX
-  const y = centered ? height / 2 : clientY
+  const { width, height, x, y } = applyOrigin(
+    geometry,
+    config?.origin ?? 'center',
+  )
   const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
   const small = Math.max(width, height) / 4
   const full = (2 * reach) / INNER_RATIO

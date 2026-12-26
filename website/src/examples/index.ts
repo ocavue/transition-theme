@@ -36,7 +36,7 @@ function file(
   return { path, lang, lines: mergeAnimations(template) }
 }
 
-function viteConfigFile(importPlugin: string, plugin: string): ExampleFile {
+function viteConfigFile(importPlugin?: string, plugin?: string): ExampleFile {
   return file('vite.config.ts', 'ts', viteConfig(importPlugin, plugin))
 }
 
@@ -132,6 +132,6 @@ export const examples: Example[] = [
     id: 'web',
     name: 'Web Component',
     entry: 'web',
-    files: [file('index.html', 'html', webPage)],
+    files: [file('index.html', 'html', webPage), viteConfigFile()],
   },
 ]

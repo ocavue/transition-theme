@@ -1,14 +1,16 @@
+import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
+  BuiltinAnimationOptions,
   AnimationSpec,
-  RevealAnimationOptions,
 } from '../animations/types.ts'
 
 export default function split(
-  { width, x }: AnimationGeometry,
-  config?: RevealAnimationOptions,
+  geometry: AnimationGeometry,
+  config?: BuiltinAnimationOptions<'split'>,
 ): AnimationSpec {
+  const { width, x } = applyOrigin(geometry, config?.origin ?? 'pointer')
   const right = width - x
 
   return createRevealSpec(

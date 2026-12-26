@@ -2,9 +2,8 @@ import {
   getAnimationName,
   parseAnimation,
   preloadAnimation,
-  type AnimationConfig,
-  type AnimationName,
 } from '../animations/registry.ts'
+import type { AnimationConfig, AnimationName } from '../animations/types.ts'
 import { applyTheme, watchTheme } from '../theme.ts'
 import { handleToggleClick } from '../toggle.ts'
 

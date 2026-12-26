@@ -37,43 +37,142 @@ export interface AnimationSpec {
 export type TransitionAnimation = (geometry: AnimationGeometry) => AnimationSpec
 
 /**
- * The options of a built-in animation that has a duration.
+ * A built-in animation with its options.
+ *
+ * - `duration`: the duration in milliseconds.
+ * - `easing`: the [easing function](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function).
+ * - `reverse`: plays the animation backward. A shape then closes over the old
+ *   theme, and `zoom` zooms out.
+ * - `origin`: starts at the center of the page, or at the point where the user
+ *   triggered the toggle. The default is `"center"` for `sparkle` and `zoom`,
+ *   and `"pointer"` for the others.
  */
-export interface AnimationTimingOptions {
-  /**
-   * The duration of the animation in milliseconds.
-   */
-  duration?: number
-
-  /**
-   * The [easing function](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function)
-   * of the animation.
-   */
-  easing?: string
-}
+export type AnimationConfig =
+  | {
+      name: 'ripple'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'circle'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'mosaic'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'sweep'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'wipe'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'diagonal'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'blur'
+      duration?: number
+      easing?: string
+    }
+  | {
+      name: 'zoom'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'fade'
+    }
+  | {
+      name: 'diamond'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'hexagon'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'square'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'split'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'scanline'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'sparkle'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'heart'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'clock'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'none'
+    }
 
 /**
- * The options of a built-in animation that reveals the new theme with a
- * shape.
+ * The name of a built-in animation.
  */
-export interface RevealAnimationOptions extends AnimationTimingOptions {
-  /**
-   * Plays the animation backward. The shape then closes over the old theme.
-   *
-   * @default false
-   */
-  reverse?: boolean
-}
+export type AnimationName = AnimationConfig['name']
 
 /**
- * The options of the `sparkle` animation.
+ * The options of one built-in animation.
+ *
+ * @internal
  */
-export interface SparkleAnimationOptions extends RevealAnimationOptions {
-  /**
-   * The point where the star starts: the center of the page, or the point
-   * where the user triggered the toggle.
-   *
-   * @default "center"
-   */
-  origin?: 'center' | 'pointer'
-}
+export type BuiltinAnimationOptions<Name extends AnimationName> = Omit<
+  Extract<AnimationConfig, { name: Name }>,
+  'name'
+>

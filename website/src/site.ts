@@ -13,4 +13,4 @@ export const INSTALL_COMMAND = 'npm install transition-theme-toggle'
 
 export const LLMS_URL = `${SITE_URL}/llms.txt`
 
-export const AGENT_PROMPT = `Read ${LLMS_URL} and add a light and dark theme toggle to this project with transition-theme-toggle.`
+export const AGENT_PROMPT = `Read ${LLMS_URL} and add a light and dark theme toggle to my website with npm package \`transition-theme-toggle\`.`
