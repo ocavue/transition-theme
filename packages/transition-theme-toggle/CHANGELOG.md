@@ -1,5 +1,11 @@
 # transition-theme-toggle
 
+## 0.4.0
+
+### Minor Changes
+
+- c2a98fa: This package is deprecated. Please use [`transition-theme`](https://www.npmjs.com/package/transition-theme) instead.
+
 ## 0.3.0
 
 ### Minor Changes
