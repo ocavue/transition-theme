@@ -8,17 +8,61 @@ A light and dark theme toggle with animated [view transitions](https://developer
 
 **[Try every animation →](https://transition-theme-toggle.ocavue.com)**
 
-- **Remembers the choice**, and follows the system theme until the user makes one.
-- **No flash on load**: an inline script applies the theme before the first paint.
-- **18 animations** that load on demand, or your own in a few lines.
+- **18 animations**, loaded on demand. Or write your own.
+- **No flash on load.** The theme applies before the first paint.
+- **Follows the system theme** until the user picks one, then remembers the choice.
 
-## Quick start
+## Install
 
 ```bash
 npm install transition-theme-toggle
 ```
 
-Put `ThemeScript` in the `<head>`, and a `ThemeToggle` anywhere on the page:
+## Usage
+
+Put the theme script in the `<head>`, and a `ThemeToggle` anywhere on the page. Pick your framework:
+
+<details>
+<summary><b>React</b></summary>
+
+`src/App.tsx`:
+
+```tsx
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/react'
+
+export default function App() {
+  return (
+    <ThemeToggle animation="ripple" aria-label="Toggle theme">
+      <ThemeIcon />
+    </ThemeToggle>
+  )
+}
+```
+
+`vite.config.ts`:
+
+```ts
+import react from '@vitejs/plugin-react'
+import { themeScript } from 'transition-theme-toggle'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    {
+      name: 'theme-script',
+      transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
+    },
+  ],
+})
+```
+
+</details>
+
+<details>
+<summary><b>Next.js</b></summary>
+
+`app/layout.tsx`:
 
 ```tsx
 import {
@@ -44,62 +88,134 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-Then style the dark theme. The `<html>` element gets the `dark` class, the `data-theme` attribute, and the `color-scheme` style:
+With the Pages Router, put `ThemeScript` in `pages/_document.tsx`, and `ThemeToggle` in any page:
 
-```css
-.dark {
-  --background: black;
+`pages/_document.tsx`:
+
+```tsx
+import { Head, Html, Main, NextScript } from 'next/document'
+import { ThemeScript } from 'transition-theme-toggle/react'
+
+export default function Document() {
+  return (
+    <Html lang="en">
+      <Head>
+        <ThemeScript />
+      </Head>
+      <body>
+        <Main />
+        <NextScript />
+      </body>
+    </Html>
+  )
 }
 ```
 
-Every framework has the same components. See the code for each one on the [website](https://transition-theme-toggle.ocavue.com/#usage).
+</details>
 
-| Entry                            | Exports                                                                  |
-| -------------------------------- | ------------------------------------------------------------------------ |
-| `transition-theme-toggle/astro`  | `ThemeScript`, `ThemeToggle`, `ThemeIcon`                                |
-| `transition-theme-toggle/react`  | `ThemeScript`, `ThemeToggle`, `ThemeIcon`, `useTheme`, `useDisplayTheme` |
-| `transition-theme-toggle/preact` | `ThemeScript`, `ThemeToggle`, `ThemeIcon`, `useTheme`, `useDisplayTheme` |
-| `transition-theme-toggle/vue`    | `ThemeScript`, `ThemeToggle`, `ThemeIcon`, `useTheme`, `useDisplayTheme` |
-| `transition-theme-toggle/solid`  | `ThemeScript`, `ThemeToggle`, `ThemeIcon`, `useTheme`, `useDisplayTheme` |
-| `transition-theme-toggle/svelte` | `ThemeScript`, `ThemeToggle`, `ThemeIcon`, `useTheme`, `useDisplayTheme` |
-| `transition-theme-toggle/web`    | `registerCustomElement` for `<transition-theme-toggle>`                  |
-| `transition-theme-toggle`        | `getTheme`, `getDisplayTheme`, `setTheme`, `toggleTheme`, ...            |
+<details>
+<summary><b>React Router</b></summary>
 
-### Next.js, Nuxt, Vite, and other frameworks
+`app/root.tsx`:
 
-Put the script in the file that renders the `<head>` of every page:
+```tsx
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
+import {
+  ThemeIcon,
+  ThemeScript,
+  ThemeToggle,
+} from 'transition-theme-toggle/react'
 
-| Framework            | File                        |
-| -------------------- | --------------------------- |
-| Next.js App Router   | `app/layout.tsx`            |
-| Next.js Pages Router | `pages/_document.tsx`       |
-| React Router         | `app/root.tsx`              |
-| TanStack Start       | `src/routes/__root.tsx`     |
-| Nuxt                 | `app/app.vue`               |
-| SvelteKit            | `src/routes/+layout.svelte` |
-| Vite                 | `vite.config.ts`            |
+export function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+        <Meta />
+        <Links />
+      </head>
+      <body>
+        <ThemeToggle animation="ripple" aria-label="Toggle theme">
+          <ThemeIcon />
+        </ThemeToggle>
+        {children}
+        <ScrollRestoration />
+        <Scripts />
+      </body>
+    </html>
+  )
+}
 
-In Nuxt, add the script with `useHead()` instead of `ThemeScript`:
+export default function App() {
+  return <Outlet />
+}
+```
+
+</details>
+
+<details>
+<summary><b>TanStack Start</b></summary>
+
+`src/routes/__root.tsx`:
+
+```tsx
+import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import {
+  ThemeIcon,
+  ThemeScript,
+  ThemeToggle,
+} from 'transition-theme-toggle/react'
+
+export const Route = createRootRoute({ shellComponent: RootDocument })
+
+function RootDocument({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <ThemeScript />
+        <HeadContent />
+      </head>
+      <body>
+        <ThemeToggle animation="ripple" aria-label="Toggle theme">
+          <ThemeIcon />
+        </ThemeToggle>
+        {children}
+        <Scripts />
+      </body>
+    </html>
+  )
+}
+```
+
+</details>
+
+<details>
+<summary><b>Vue</b></summary>
+
+`src/App.vue`:
 
 ```vue
 <script setup lang="ts">
-import { themeScript } from 'transition-theme-toggle'
-
-useHead({ script: [{ innerHTML: themeScript }] })
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
 </script>
+
+<template>
+  <ThemeToggle animation="ripple" aria-label="Toggle theme">
+    <ThemeIcon />
+  </ThemeToggle>
+</template>
 ```
 
-In a Vite single-page app, add the script to `index.html` with a small plugin instead of `ThemeScript`:
+`vite.config.ts`:
 
 ```ts
-// vite.config.ts
-import react from '@vitejs/plugin-react'
+import vue from '@vitejs/plugin-vue'
 import { themeScript } from 'transition-theme-toggle'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [
-    react(),
+    vue(),
     {
       name: 'theme-script',
       transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
@@ -108,40 +224,305 @@ export default defineConfig({
 })
 ```
 
-## How it works
+</details>
 
-- **Two values.** The _theme_ is what the user prefers: `"light"`, `"dark"`, or `"system"` (default). The _display theme_ is what the page shows: `"light"` or `"dark"`.
-- **Storage.** `"light"` and `"dark"` are saved in `localStorage` under `theme-toggle`. A toggle that lands on the system theme goes back to `"system"`.
-- **First paint.** `ThemeScript` is an inline script. It writes the display theme to the `<html>` element before the browser paints.
-- **Transition.** The browser takes a picture of the old page and puts the new page on top. The animation moves, clips, or masks these two layers. A browser without view transitions changes the theme at once.
+<details>
+<summary><b>Nuxt</b></summary>
+
+`app/app.vue`:
+
+```vue
+<script setup lang="ts">
+import { themeScript } from 'transition-theme-toggle'
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
+
+useHead({ script: [{ innerHTML: themeScript }] })
+</script>
+
+<template>
+  <ThemeToggle animation="ripple" aria-label="Toggle theme">
+    <ThemeIcon />
+  </ThemeToggle>
+  <NuxtPage />
+</template>
+```
+
+</details>
+
+<details>
+<summary><b>Svelte</b></summary>
+
+`src/App.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/svelte'
+</script>
+
+<ThemeToggle animation="ripple" aria-label="Toggle theme">
+  <ThemeIcon />
+</ThemeToggle>
+```
+
+`vite.config.ts`:
+
+```ts
+import { svelte } from '@sveltejs/vite-plugin-svelte'
+import { themeScript } from 'transition-theme-toggle'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    svelte(),
+    {
+      name: 'theme-script',
+      transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
+    },
+  ],
+})
+```
+
+</details>
+
+<details>
+<summary><b>SvelteKit</b></summary>
+
+`src/routes/+layout.svelte`:
+
+```svelte
+<script lang="ts">
+  import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/svelte'
+
+  let { children } = $props()
+</script>
+
+<svelte:head>
+  <ThemeScript />
+</svelte:head>
+
+<ThemeToggle animation="ripple" aria-label="Toggle theme">
+  <ThemeIcon />
+</ThemeToggle>
+
+{@render children()}
+```
+
+</details>
+
+<details>
+<summary><b>Astro</b></summary>
+
+`src/layouts/layout.astro`:
+
+```astro
+---
+import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/astro'
+---
+
+<html lang="en">
+  <head>
+    <ThemeScript />
+  </head>
+  <body>
+    <ThemeToggle animation="ripple" aria-label="Toggle theme">
+      <ThemeIcon />
+    </ThemeToggle>
+    <slot />
+  </body>
+</html>
+```
+
+</details>
+
+<details>
+<summary><b>Preact</b></summary>
+
+`src/App.tsx`:
+
+```tsx
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/preact'
+
+export default function App() {
+  return (
+    <ThemeToggle animation="ripple" aria-label="Toggle theme">
+      <ThemeIcon />
+    </ThemeToggle>
+  )
+}
+```
+
+`vite.config.ts`:
+
+```ts
+import preact from '@preact/preset-vite'
+import { themeScript } from 'transition-theme-toggle'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    preact(),
+    {
+      name: 'theme-script',
+      transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
+    },
+  ],
+})
+```
+
+</details>
+
+<details>
+<summary><b>Solid</b></summary>
+
+`src/App.tsx`:
+
+```tsx
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/solid'
+
+export default function App() {
+  return (
+    <ThemeToggle animation="ripple" aria-label="Toggle theme">
+      <ThemeIcon />
+    </ThemeToggle>
+  )
+}
+```
+
+`vite.config.ts`:
+
+```ts
+import solid from '@solidjs/vite-plugin'
+import { themeScript } from 'transition-theme-toggle'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    solid(),
+    {
+      name: 'theme-script',
+      transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
+    },
+  ],
+})
+```
+
+</details>
+
+<details>
+<summary><b>Web Component</b></summary>
+
+`index.html`:
+
+```html
+<transition-theme-toggle animation="ripple" aria-label="Toggle theme">
+  Toggle
+</transition-theme-toggle>
+
+<script type="module">
+  import { registerCustomElement } from 'transition-theme-toggle/web'
+
+  registerCustomElement()
+</script>
+```
+
+</details>
+
+<details>
+<summary><b>Let an AI agent do it</b></summary>
+
+Give your agent this prompt:
+
+```text
+Read https://transition-theme-toggle.ocavue.com/llms.txt and add a light and dark theme toggle to this project with transition-theme-toggle.
+```
+
+</details>
+
+## Style the dark theme
+
+The toggle updates the `<html>` element:
+
+- Light: `<html data-theme="light" style="color-scheme: light">`
+- Dark: `<html class="dark" data-theme="dark" style="color-scheme: dark">`
+
+Use `.dark` or `[data-theme='dark']` in your CSS:
+
+```css
+:root {
+  --background: white;
+}
+
+.dark {
+  --background: black;
+}
+```
+
+With Tailwind CSS, point the `dark:` variant at the class:
+
+```css
+@custom-variant dark (&:where(.dark, .dark *));
+```
 
 ## Animations
 
-The `animation` prop takes `"ripple"` (default), `"circle"`, `"mosaic"`, `"sweep"`, `"wipe"`, `"diagonal"`, `"blur"`, `"zoom"`, `"fade"`, `"diamond"`, `"hexagon"`, `"square"`, `"split"`, `"scanline"`, `"sparkle"`, `"heart"`, `"clock"`, `"none"`, or your own function.
+Set the `animation` prop to a name. [Try them all →](https://transition-theme-toggle.ocavue.com)
 
-Pass an object to set options:
+A browser without view transitions changes the theme at once.
+
+**A shape grows over the page**
+
+- `ripple` (default): a circle with a soft edge
+- `circle`: a circle with a sharp edge
+- `diamond`, `hexagon`, `square`, `heart`: other shapes
+- `sparkle`: a four-pointed star that pauses, then fills the page
+- `clock`: a clock hand that sweeps around once
+- `mosaic`: tiles that appear one after another
+- `scanline`: a line that opens up and down
+- `split`: a gap that opens to the left and the right
+
+**An edge moves across the page**
+
+- `wipe`: a sharp edge from the side closer to the click
+- `sweep`: a soft edge from the side closer to the click
+- `diagonal`: a slanted edge from the corner closest to the click
+
+**The whole page changes**
+
+- `blur`: the old theme blurs into the new one
+- `zoom`: the new theme zooms in
+- `fade`: a cross-fade
+- `none`: no animation
+
+### Options
+
+Pass an object to change how an animation plays:
 
 ```tsx
-<ThemeToggle animation={{ name: 'circle', reverse: true, duration: 800 }} />
+<ThemeToggle
+  animation={{
+    name: 'circle',
+    duration: 800, // In milliseconds
+    easing: 'ease-out', // Any CSS easing function
+    origin: 'center', // Start at the "center" of the page or at the "pointer"
+    reverse: true, // Close the shape over the old theme
+  }}
+/>
 ```
 
-| Option     | Animations                                    | Description                                                           |
-| ---------- | --------------------------------------------- | --------------------------------------------------------------------- |
-| `duration` | All except `fade` and `none`                  | The duration in milliseconds.                                         |
-| `easing`   | All except `fade` and `none`                  | The CSS easing function.                                              |
-| `reverse`  | All except `blur`, `zoom`, `fade`, and `none` | Plays the animation backward: the shape closes over the old theme.    |
-| `origin`   | `sparkle`                                     | Starts at the `"center"` (default) of the page or at the `"pointer"`. |
+- `duration` and `easing` work with every animation except `fade` and `none`.
+- `origin` works with every shape and with `zoom`. The default is `"center"` for `sparkle` and `zoom`, and `"pointer"` for the others.
+- `reverse` works with every shape and every edge.
 
-On the custom element, the `animation` attribute takes a name or the object as JSON.
+In Vue, write `:animation="{ name: 'circle', duration: 800 }"`. On the Web Component, write JSON: `animation='{"name":"circle","duration":800}'`.
 
 ### Your own animation
 
-An animation is a function. It receives the page size and the click point, and returns [`Element.animate()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate) keyframes for the `old` layer, the `new` layer, or both:
+Return [`Element.animate()`](https://developer.mozilla.org/en-US/docs/Web/API/Element/animate) keyframes for the `old` theme, the `new` theme, or both:
 
-```ts
+```tsx
 import type { TransitionAnimation } from 'transition-theme-toggle'
 
-const drop: TransitionAnimation = ({ height }) => ({
+const drop: TransitionAnimation = ({ width, height, x, y }) => ({
   new: {
     keyframes: { transform: [`translateY(-${height}px)`, 'translateY(0)'] },
     duration: 400,
@@ -150,36 +531,151 @@ const drop: TransitionAnimation = ({ height }) => ({
 })
 ```
 
-Pass it as the `animation` prop, or set it as the `animation` property of the custom element. The Astro component takes names and objects only, so call `handleToggleClick(event, drop)` in your own `click` listener there.
-
-## Theme in code
-
-`useTheme()` and `useDisplayTheme()` read the two values in a component. These functions work without a framework:
-
-| Function                                          | Description                                               |
-| ------------------------------------------------- | --------------------------------------------------------- |
-| `getTheme()`, `getDisplayTheme()`                 | Return the theme and the display theme.                   |
-| `setTheme(theme)`, `toggleTheme()`                | Change the theme without an animation.                    |
-| `setThemeAt(theme, clientX, clientY, animation?)` | Sets the theme with an animation from the point.          |
-| `toggleThemeAt(clientX, clientY, animation?)`     | Toggles the theme with an animation from the point.       |
-| `handleToggleClick(event, animation?)`            | A `click` listener that toggles the theme.                |
-| `subscribeThemeChange(callback)`                  | Calls the callback on a change. Returns an unsubscriber.  |
-| `preloadAnimation(name)`                          | Downloads a built-in animation ahead of the first toggle. |
-
-## Content Security Policy
-
-- `ThemeScript` is an inline script. Pass it a `nonce` prop, or add `themeScriptHash` to your `script-src` directive.
-- `ThemeIcon` holds an inline `<style>` element. If your `style-src` directive blocks it, render your own icon.
-
-## Using with AI agents
-
-Give your agent this prompt:
-
-```text
-Read https://transition-theme-toggle.ocavue.com/llms.txt and add a light and dark theme toggle to this project with transition-theme-toggle.
+```tsx
+<ThemeToggle animation={drop} />
 ```
 
-The package also ships the same guide as an [agent skill](https://github.com/ocavue/transition-theme-toggle/blob/master/packages/transition-theme-toggle/skills/transition-theme-toggle/SKILL.md).
+`width` and `height` are the size of the page. `x` and `y` are the click point.
+
+- **Next.js App Router:** render the toggle in a `'use client'` file.
+- **Astro:** call `handleToggleClick(event, drop)` in a `click` listener on your own button.
+- **Web Component:** set the `animation` property of the element.
+
+## API
+
+<details>
+<summary><b>Read the theme</b></summary>
+
+`useTheme()` returns what the user prefers: `"light"`, `"dark"`, or `"system"`. `useDisplayTheme()` returns what the page shows: `"light"` or `"dark"`.
+
+React and Preact:
+
+```tsx
+import { useDisplayTheme, useTheme } from 'transition-theme-toggle/react'
+
+function ThemeStatus() {
+  const theme = useTheme()
+  const displayTheme = useDisplayTheme()
+  return (
+    <p>
+      {theme}, {displayTheme}
+    </p>
+  )
+}
+```
+
+Vue:
+
+```vue
+<script setup lang="ts">
+import { useDisplayTheme, useTheme } from 'transition-theme-toggle/vue'
+
+const theme = useTheme()
+const displayTheme = useDisplayTheme()
+</script>
+
+<template>
+  <p>{{ theme }}, {{ displayTheme }}</p>
+</template>
+```
+
+Svelte:
+
+```svelte
+<script lang="ts">
+  import { useDisplayTheme, useTheme } from 'transition-theme-toggle/svelte'
+
+  const theme = useTheme()
+  const displayTheme = useDisplayTheme()
+</script>
+
+<p>{theme.current}, {displayTheme.current}</p>
+```
+
+Solid:
+
+```tsx
+import { useDisplayTheme, useTheme } from 'transition-theme-toggle/solid'
+
+function ThemeStatus() {
+  const theme = useTheme()
+  const displayTheme = useDisplayTheme()
+  return (
+    <p>
+      {theme()}, {displayTheme()}
+    </p>
+  )
+}
+```
+
+Without a framework:
+
+```ts
+import {
+  getDisplayTheme,
+  getTheme,
+  subscribeThemeChange,
+} from 'transition-theme-toggle'
+
+const unsubscribe = subscribeThemeChange(() => {
+  console.log(getTheme(), getDisplayTheme())
+})
+```
+
+</details>
+
+<details>
+<summary><b>Change the theme</b></summary>
+
+These functions work in every framework:
+
+```ts
+import {
+  handleToggleClick,
+  setTheme,
+  setThemeAt,
+  toggleTheme,
+  toggleThemeAt,
+} from 'transition-theme-toggle'
+
+// Change the theme at once
+setTheme('system')
+toggleTheme()
+
+// Play an animation from a point on the page
+setThemeAt('dark', x, y, 'circle')
+toggleThemeAt(x, y, 'circle')
+
+// Make your own button work like `ThemeToggle`
+button.addEventListener('click', (event) => {
+  handleToggleClick(event, 'circle')
+})
+```
+
+The choice is saved in `localStorage` under `theme-toggle`.
+
+</details>
+
+<details>
+<summary><b>Set a Content Security Policy</b></summary>
+
+Pass a nonce to the inline script:
+
+```tsx
+<ThemeScript nonce={nonce} />
+```
+
+Or allow it by its hash:
+
+```ts
+import { themeScriptHash } from 'transition-theme-toggle'
+
+const policy = `script-src 'self' '${themeScriptHash}'`
+```
+
+`ThemeIcon` has an inline `<style>`. If your `style-src` blocks it, use your own icon.
+
+</details>
 
 ## License
 
