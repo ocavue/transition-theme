@@ -4,7 +4,7 @@
 
 A light and dark theme toggle with animated [view transitions](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API), for Astro, React, Preact, Vue, Solid, Svelte, and plain HTML.
 
-[![The page changes between the light and the dark theme with four different animations](https://transition-theme-toggle.ocavue.com/demo.gif)](https://transition-theme-toggle.ocavue.com)
+[![The page changes between the light and the dark theme with eight different animations](https://transition-theme-toggle.ocavue.com/banner.svg)](https://transition-theme-toggle.ocavue.com)
 
 **[Try every animation →](https://transition-theme-toggle.ocavue.com)**
 

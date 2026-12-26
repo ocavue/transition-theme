@@ -5,6 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
+    "gen:banner": "node ./scripts/gen-banner.ts",
     "build": "astro build",
     "preview": "astro preview"
   },
@@ -25,8 +26,11 @@
     "vue": "^3.5.48"
   },
   "devDependencies": {
+    "@fontsource/geist-mono": "^6.0.0",
+    "@fontsource/geist-sans": "^6.0.0",
     "@ocavue/tsconfig": "^0.7.1",
     "@types/react": "^19.3.4",
-    "@types/react-dom": "^19.3.0"
+    "@types/react-dom": "^19.3.0",
+    "fontkit": "^3.1.1"
   }
 }
