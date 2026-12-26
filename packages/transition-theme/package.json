@@ -1,7 +1,7 @@
 {
   "name": "transition-theme",
   "type": "module",
-  "version": "0.9.9",
+  "version": "0.10.0",
   "description": "Toggle between light and dark themes with animated transitions",
   "author": "ocavue <ocavue@gmail.com>",
   "license": "MIT",

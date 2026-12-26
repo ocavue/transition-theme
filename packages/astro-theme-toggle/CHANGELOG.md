@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.3
+
+### Patch Changes
+
+- c2a98fa: Use `transition-theme` instead of the deprecated `transition-theme-toggle`.
+- Updated dependencies [c2a98fa]
+  - transition-theme@0.10.0
+
 ## 0.9.2
 
 ### Patch Changes
