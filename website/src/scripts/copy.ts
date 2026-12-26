@@ -2,7 +2,7 @@ const COPIED_MS = 1600
 
 const timers = new WeakMap<HTMLElement, number>()
 
-export async function copy(button: HTMLElement): Promise<void> {
+async function copy(button: HTMLElement): Promise<void> {
   try {
     await navigator.clipboard.writeText(button.dataset.copy ?? '')
   } catch {
