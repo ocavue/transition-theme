@@ -125,22 +125,9 @@ No framework. The custom element has the `button` role and works with the keyboa
 
 ### Next.js App Router
 
-`app/layout.tsx` is a Server Component. Export the components from a client file:
+Use the React example in `app/layout.tsx`.
 
-```tsx
-// app/theme-toggle.tsx
-'use client'
-
-export {
-  ThemeIcon,
-  ThemeScript,
-  ThemeToggle,
-} from 'transition-theme-toggle/react'
-```
-
-Then use the React example in `app/layout.tsx`, and import the components from `./theme-toggle`.
-
-A Server Component cannot pass a function as a prop. For [your own animation](#write-your-own-animation), render `ThemeToggle` in a client component.
+`app/layout.tsx` is a Server Component, and a Server Component cannot pass a function as a prop. For [your own animation](#write-your-own-animation), render `ThemeToggle` in a file that starts with `'use client'`.
 
 ### Next.js Pages Router
 

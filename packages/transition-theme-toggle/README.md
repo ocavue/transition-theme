@@ -78,19 +78,6 @@ Put the script in the file that renders the `<head>` of every page:
 | Nuxt                 | `app/app.vue`               |
 | SvelteKit            | `src/routes/+layout.svelte` |
 
-In the Next.js App Router, export the components from a client file. Then import them from that file in `app/layout.tsx`:
-
-```tsx
-// app/theme-toggle.tsx
-'use client'
-
-export {
-  ThemeIcon,
-  ThemeScript,
-  ThemeToggle,
-} from 'transition-theme-toggle/react'
-```
-
 In Nuxt, add the script with `useHead()` instead of `ThemeScript`:
 
 ```vue
