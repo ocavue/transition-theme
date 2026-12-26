@@ -195,7 +195,7 @@ export const snippets: Snippet[] = [
   },
   {
     id: 'vue',
-    name: 'Vue (Nuxt)',
+    name: 'Vue',
     lang: 'vue',
     lines: mergeAnimations(vue),
   },
