@@ -2,7 +2,7 @@
   "name": "transition-theme-toggle",
   "type": "module",
   "version": "0.3.0",
-  "description": "Renamed to transition-theme",
+  "description": "Deprecated. Use transition-theme instead.",
   "author": "ocavue <ocavue@gmail.com>",
   "license": "MIT",
   "funding": "https://github.com/sponsors/ocavue",
