@@ -3,7 +3,6 @@ import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/astro'
 
 import type { ExampleEntry } from '../examples/index.ts'
 
-import Icon from './icon.astro'
 import TogglePreact from './toggle-preact.tsx'
 import ToggleReact from './toggle-react.tsx'
 import ToggleSolid from './toggle-solid.tsx'
@@ -36,8 +35,7 @@ const { entry } = Astro.props
       aria-label="Toggle theme"
       data-live-toggle
     >
-      <Icon name="sun" class="icon-sun" />
-      <Icon name="moon" class="icon-moon" />
+      <ThemeIcon stroke-width="1.75" />
     </transition-theme-toggle>
   )
 }
