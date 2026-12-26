@@ -1,0 +1,62 @@
+---
+import SiteFooter from '../components/site-footer.astro'
+import SiteHeader from '../components/site-header.astro'
+import Layout from '../layouts/layout.astro'
+import { SITE_NAME } from '../site.ts'
+---
+
+<Layout title={`Page not found | ${SITE_NAME}`}>
+  <SiteHeader />
+  <main class="frame">
+    <h1 class="title">
+      404
+      <span class="soft">Page not found.</span>
+    </h1>
+    <a class="home" href="/">Back to home</a>
+  </main>
+  <SiteFooter />
+</Layout>
+
+<style>
+  main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-6);
+    padding: var(--space-hero) var(--space-gutter);
+  }
+
+  .title {
+    font-size: var(--text-display);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .soft {
+    display: block;
+    color: var(--color-text-faint);
+  }
+
+  .home {
+    display: flex;
+    align-items: center;
+    min-height: var(--size-control-lg);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-raised);
+    font-size: var(--text-sm);
+    transition: box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .home:hover {
+      box-shadow:
+        0 0 0 var(--border-hairline) var(--color-line-strong),
+        var(--shadow-raised);
+    }
+  }
+</style>
