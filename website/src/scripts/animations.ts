@@ -1,7 +1,7 @@
 import {
   registerCustomElement,
   type ThemeToggleElement,
-} from 'transition-theme-toggle/web'
+} from 'transition-theme/web'
 
 import { customAnimations } from '../animations/index.ts'
 

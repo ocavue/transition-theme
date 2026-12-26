@@ -1,5 +1,5 @@
 import type { Component } from 'svelte'
-import type { ThemeScriptProps } from 'transition-theme-toggle/svelte/internal'
+import type { ThemeScriptProps } from 'transition-theme/svelte/internal'
 
 /**
  * Renders an inline `<script>` that applies the theme before the page paints.

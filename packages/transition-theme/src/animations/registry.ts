@@ -98,9 +98,7 @@ export async function loadAnimation(
   const config = typeof animation === 'string' ? { name: animation } : animation
   let { name } = config
   if (!isAnimationName(name)) {
-    console.warn(
-      `[transition-theme-toggle] Unknown animation name "${String(name)}".`,
-    )
+    console.warn(`[transition-theme] Unknown animation name "${String(name)}".`)
     name = DEFAULT_ANIMATION
   }
   const module = await loaders[name]()

@@ -8,7 +8,7 @@ export const webPage: Template = ({ name, exportName, preset }) => [
 </transition-theme-toggle>
 
 <script type="module">
-  import { registerCustomElement } from 'transition-theme-toggle/web'`,
+  import { registerCustomElement } from 'transition-theme/web'`,
   !preset && `\n  import { ${exportName} } from './${name}.js'`,
   `
   registerCustomElement()`,

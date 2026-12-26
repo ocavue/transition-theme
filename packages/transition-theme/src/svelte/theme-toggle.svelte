@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { handleToggleClick } from 'transition-theme-toggle'
+  import { handleToggleClick } from 'transition-theme'
   import {
     preloadToggleAnimation,
     type ThemeToggleProps,
-  } from 'transition-theme-toggle/svelte/internal'
+  } from 'transition-theme/svelte/internal'
 
   let { animation, onclick, children, ...rest }: ThemeToggleProps = $props()
 

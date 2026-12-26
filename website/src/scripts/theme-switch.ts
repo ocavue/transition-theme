@@ -3,7 +3,7 @@ import {
   setThemeAt,
   subscribeThemeChange,
   type Theme,
-} from 'transition-theme-toggle'
+} from 'transition-theme'
 
 import { getClickPoint } from './click-point.ts'
 import { trackIndicator } from './segmented.ts'

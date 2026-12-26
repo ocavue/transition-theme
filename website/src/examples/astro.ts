@@ -3,8 +3,8 @@ import { openToggle, type Template } from './lines.ts'
 export const astroLayout: Template = (animation) => [
   `---`,
   animation.preset
-    ? `import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme-toggle/astro'`
-    : `import { ThemeIcon, ThemeScript } from 'transition-theme-toggle/astro'`,
+    ? `import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/astro'`
+    : `import { ThemeIcon, ThemeScript } from 'transition-theme/astro'`,
   `---
 
 <html lang="en">
@@ -23,7 +23,7 @@ export const astroLayout: Template = (animation) => [
   !animation.preset &&
     `
     <script>
-      import { handleToggleClick } from 'transition-theme-toggle'
+      import { handleToggleClick } from 'transition-theme'
 
       import { ${animation.exportName} } from './${animation.name}'
 

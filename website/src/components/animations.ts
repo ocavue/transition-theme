@@ -1,4 +1,4 @@
-import type { AnimationName } from 'transition-theme-toggle'
+import type { AnimationName } from 'transition-theme'
 
 import { GITHUB_URL } from '../site.ts'
 

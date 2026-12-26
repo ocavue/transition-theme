@@ -6,13 +6,13 @@
   "author": "ocavue <ocavue@gmail.com>",
   "license": "MIT",
   "funding": "https://github.com/sponsors/ocavue",
-  "homepage": "https://transition-theme-toggle.ocavue.com",
+  "homepage": "https://transition-theme.ocavue.com",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ocavue/transition-theme-toggle.git",
+    "url": "git+https://github.com/ocavue/transition-theme.git",
     "directory": "packages/astro-theme-toggle"
   },
-  "bugs": "https://github.com/ocavue/transition-theme-toggle/issues",
+  "bugs": "https://github.com/ocavue/transition-theme/issues",
   "keywords": [
     "astro",
     "withastro",
@@ -32,7 +32,7 @@
     "build": "tsdown"
   },
   "dependencies": {
-    "transition-theme-toggle": "workspace:^"
+    "transition-theme": "workspace:^"
   },
   "peerDependencies": {
     "astro": ">=4.0.0"

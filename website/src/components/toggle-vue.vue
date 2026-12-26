@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/vue'
+import { ThemeIcon, ThemeToggle } from 'transition-theme/vue'
 import { onMounted, onUnmounted, shallowRef } from 'vue'
 
 import {
