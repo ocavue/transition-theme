@@ -2,13 +2,13 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
+  AnimationOptions,
   AnimationSpec,
-  ShapeAnimationOptions,
 } from '../animations/types.ts'
 
 export default function circle(
   geometry: AnimationGeometry,
-  config?: ShapeAnimationOptions,
+  config?: AnimationOptions<'circle'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

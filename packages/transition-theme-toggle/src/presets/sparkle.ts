@@ -3,8 +3,8 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
+  AnimationOptions,
   AnimationSpec,
-  SparkleAnimationOptions,
 } from '../animations/types.ts'
 
 const maskImage = /* @__PURE__ */ createSvgMask(
@@ -15,7 +15,7 @@ const INNER_RATIO = 0.35
 
 export default function sparkle(
   geometry: AnimationGeometry,
-  config?: SparkleAnimationOptions,
+  config?: AnimationOptions<'sparkle'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

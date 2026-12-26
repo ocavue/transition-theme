@@ -3,8 +3,8 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
+  AnimationOptions,
   AnimationSpec,
-  ShapeAnimationOptions,
 } from '../animations/types.ts'
 
 const maskImage = /* @__PURE__ */ createSvgMask(
@@ -15,7 +15,7 @@ const INNER_RATIO = 0.6
 
 export default function heart(
   geometry: AnimationGeometry,
-  config?: ShapeAnimationOptions,
+  config?: AnimationOptions<'heart'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

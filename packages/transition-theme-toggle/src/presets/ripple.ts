@@ -2,8 +2,8 @@ import { applyOrigin } from '../animations/origin.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
 import type {
   AnimationGeometry,
+  AnimationOptions,
   AnimationSpec,
-  ShapeAnimationOptions,
 } from '../animations/types.ts'
 
 const gradientOffset = 0.7
@@ -15,7 +15,7 @@ function createMaskUrl(): string {
 
 export default function ripple(
   geometry: AnimationGeometry,
-  config?: ShapeAnimationOptions,
+  config?: AnimationOptions<'ripple'>,
 ): AnimationSpec {
   const { width, height, x, y } = applyOrigin(
     geometry,

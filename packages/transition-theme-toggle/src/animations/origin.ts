@@ -1,4 +1,4 @@
-import type { AnimationGeometry, AnimationOrigin } from './types.ts'
+import type { AnimationGeometry } from './types.ts'
 
 /**
  * Returns the geometry with its point moved to the given origin.
@@ -7,7 +7,7 @@ import type { AnimationGeometry, AnimationOrigin } from './types.ts'
  */
 export function applyOrigin(
   geometry: AnimationGeometry,
-  origin: AnimationOrigin,
+  origin: 'center' | 'pointer',
 ): AnimationGeometry {
   if (origin === 'pointer') return geometry
   const { width, height } = geometry

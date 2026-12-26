@@ -1,64 +1,19 @@
 import type {
+  AnimationConfig,
   AnimationGeometry,
+  AnimationName,
+  AnimationOptions,
   AnimationSpec,
-  AnimationTimingOptions,
-  RevealAnimationOptions,
-  ShapeAnimationOptions,
-  SparkleAnimationOptions,
   TransitionAnimation,
-  ZoomAnimationOptions,
 } from './types.ts'
 
-interface AnimationOptionsMap {
-  ripple: ShapeAnimationOptions
-  circle: ShapeAnimationOptions
-  mosaic: ShapeAnimationOptions
-  sweep: RevealAnimationOptions
-  wipe: RevealAnimationOptions
-  diagonal: RevealAnimationOptions
-  blur: AnimationTimingOptions
-  zoom: ZoomAnimationOptions
-  diamond: ShapeAnimationOptions
-  hexagon: ShapeAnimationOptions
-  square: ShapeAnimationOptions
-  split: ShapeAnimationOptions
-  scanline: ShapeAnimationOptions
-  sparkle: SparkleAnimationOptions
-  heart: ShapeAnimationOptions
-  clock: ShapeAnimationOptions
-}
-
-type ConfigurableAnimationName = keyof AnimationOptionsMap
-
-type PlainAnimationName = 'fade' | 'none'
-
-/**
- * The name of a built-in animation.
- */
-export type AnimationName = ConfigurableAnimationName | PlainAnimationName
-
-/**
- * A built-in animation with its options.
- */
-export type AnimationConfig =
-  | {
-      [Name in ConfigurableAnimationName]: {
-        name: Name
-      } & AnimationOptionsMap[Name]
-    }[ConfigurableAnimationName]
-  | { name: PlainAnimationName }
-
-type PresetAnimation<Options> = (
+type PresetAnimation<Name extends AnimationName> = (
   geometry: AnimationGeometry,
-  config?: Options,
+  config?: AnimationOptions<Name>,
 ) => AnimationSpec
 
 const loaders: {
-  [Name in ConfigurableAnimationName]: () => Promise<{
-    default: PresetAnimation<AnimationOptionsMap[Name]>
-  }>
-} & {
-  [Name in PlainAnimationName]: () => Promise<{ default: TransitionAnimation }>
+  [Name in AnimationName]: () => Promise<{ default: PresetAnimation<Name> }>
 } = {
   ripple: () => import('../presets/ripple.ts'),
   circle: () => import('../presets/circle.ts'),
@@ -149,7 +104,7 @@ export async function loadAnimation(
     name = DEFAULT_ANIMATION
   }
   const module = await loaders[name]()
-  const preset = module.default as PresetAnimation<AnimationConfig>
+  const preset = module.default as PresetAnimation<AnimationName>
   return (geometry) => preset(geometry, config)
 }
 
