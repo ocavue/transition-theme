@@ -18,8 +18,8 @@ Copy this prompt and give it to your coding agent:
 
 ```text
 Read https://transition-theme-toggle.ocavue.com/llms.txt
-and add a light and dark theme toggle to this project
-with transition-theme-toggle.
+and add a light and dark theme toggle to my website
+with npm package `transition-theme-toggle`.
 ```
 
 ## Install
