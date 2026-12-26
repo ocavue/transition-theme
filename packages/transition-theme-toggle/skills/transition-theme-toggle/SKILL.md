@@ -32,6 +32,7 @@ description: Add a light and dark theme toggle with an animated view transition 
    | TanStack Start       | `src/routes/__root.tsx`     | Use the React example in the shell component. |
    | Nuxt                 | `app/app.vue`               | [Nuxt](#nuxt)                                 |
    | SvelteKit            | `src/routes/+layout.svelte` | Use the Svelte example.                       |
+   | Vite single-page app | `vite.config.ts`            | [Vite single-page app](#vite-single-page-app) |
 
 4. Render `ThemeToggle` where the button goes. Give it an `aria-label`. Put `ThemeIcon`, or your own content, inside it.
 5. Make the styles of the page follow the theme. See [Style the page](#style-the-page).
@@ -170,6 +171,41 @@ useHead({ script: [{ innerHTML: themeScript }] })
   </ThemeToggle>
   <NuxtPage />
 </template>
+```
+
+### Vite single-page app
+
+Use this for a React, Vue, Svelte, Preact, or Solid app that Vite serves from `index.html`, without a framework that renders the `<head>`. Do not use `ThemeScript`. Add `themeScript` to `index.html` with a plugin, and keep the other plugins of the project:
+
+```ts
+// vite.config.ts
+import react from '@vitejs/plugin-react'
+import { themeScript } from 'transition-theme-toggle'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    {
+      name: 'theme-script',
+      transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
+    },
+  ],
+})
+```
+
+Then render only `ThemeToggle` and `ThemeIcon` in the app:
+
+```tsx
+import { ThemeIcon, ThemeToggle } from 'transition-theme-toggle/react'
+
+export default function App() {
+  return (
+    <ThemeToggle animation="ripple" aria-label="Toggle theme">
+      <ThemeIcon />
+    </ThemeToggle>
+  )
+}
 ```
 
 ## Style the page

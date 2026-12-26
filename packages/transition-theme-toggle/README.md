@@ -65,7 +65,7 @@ Every framework has the same components. See the code for each one on the [websi
 | `transition-theme-toggle/web`    | `registerCustomElement` for `<transition-theme-toggle>`                  |
 | `transition-theme-toggle`        | `getTheme`, `getDisplayTheme`, `setTheme`, `toggleTheme`, ...            |
 
-### Next.js, Nuxt, and other frameworks
+### Next.js, Nuxt, Vite, and other frameworks
 
 Put the script in the file that renders the `<head>` of every page:
 
@@ -77,6 +77,7 @@ Put the script in the file that renders the `<head>` of every page:
 | TanStack Start       | `src/routes/__root.tsx`     |
 | Nuxt                 | `app/app.vue`               |
 | SvelteKit            | `src/routes/+layout.svelte` |
+| Vite                 | `vite.config.ts`            |
 
 In Nuxt, add the script with `useHead()` instead of `ThemeScript`:
 
@@ -86,6 +87,25 @@ import { themeScript } from 'transition-theme-toggle'
 
 useHead({ script: [{ innerHTML: themeScript }] })
 </script>
+```
+
+In a Vite single-page app, add the script to `index.html` with a small plugin instead of `ThemeScript`:
+
+```ts
+// vite.config.ts
+import react from '@vitejs/plugin-react'
+import { themeScript } from 'transition-theme-toggle'
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    {
+      name: 'theme-script',
+      transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
+    },
+  ],
+})
 ```
 
 ## How it works
