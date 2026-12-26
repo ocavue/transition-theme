@@ -1,5 +1,16 @@
 # transition-theme-toggle
 
+## 0.3.0
+
+### Minor Changes
+
+- 8ab01d7: The `origin` option now works with more animations, and the `reverse` option works with `zoom`.
+
+### Patch Changes
+
+- bd800d8: The `transition-theme-toggle/react` entry now has the `'use client'` directive, so a Next.js Server Component such as `app/layout.tsx` can render `ThemeScript`, `ThemeToggle`, and `ThemeIcon`.
+- 8ab01d7: `ThemeIcon` now shows its icon inside an element that has the `dark` class in the light theme.
+
 ## 0.2.0
 
 ### Minor Changes
