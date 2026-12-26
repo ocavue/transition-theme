@@ -1,14 +1,219 @@
 ---
-import { AGENT_PROMPT } from '../site.ts'
-import CopyPill from './copy-pill.astro'
+import { AGENT_PROMPT, LLMS_URL } from '../site.ts'
+import CopyIcon from './copy-icon.astro'
+import Icon from './icon.astro'
 ---
 
-<CopyPill text={AGENT_PROMPT}>
-  <span class="label">Copy prompt for AI</span>
-</CopyPill>
+<button type="button" class="open" aria-haspopup="dialog" data-prompt-open>
+  Copy prompt for AI
+</button>
+
+<dialog class="dialog" aria-labelledby="prompt-title" data-prompt-dialog>
+  <div class="content">
+    <header class="head">
+      <h2 id="prompt-title" class="title">Set up with your AI agent</h2>
+      <form method="dialog">
+        <button class="close" aria-label="Close" title="Close">
+          <Icon name="close" />
+        </button>
+      </form>
+    </header>
+    <p class="description">
+      Paste this prompt into your coding agent, such as Claude Code, Codex, or
+      Cursor. The agent reads the <a class="guide" href={LLMS_URL}
+        >setup guide</a
+      >, installs the package, and adds the toggle to your project.
+    </p>
+    <pre class="prompt">{AGENT_PROMPT}</pre>
+    <button type="button" class="copy" data-copy={AGENT_PROMPT} autofocus>
+      <CopyIcon />
+      <span class="labels">
+        <span class="idle">Copy prompt</span>
+        <span class="done" aria-hidden="true">Copied</span>
+      </span>
+      <span class="visually-hidden" role="status" data-copy-status></span>
+    </button>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/prompt-dialog.ts'
+</script>
 
 <style>
-  .label {
+  .open {
+    min-height: var(--size-control-lg);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-raised);
     font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    transition:
+      box-shadow var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .open:active,
+  .copy:active {
+    transform: scale(var(--scale-press));
+  }
+
+  .dialog {
+    width: min(var(--size-dialog), 100% - 2 * var(--space-4));
+    max-width: none;
+    padding: 0;
+    border: var(--border-hairline) solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-dial);
+    color: var(--color-text);
+    opacity: 0;
+    transform: translateY(var(--space-2));
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+
+  .dialog::backdrop {
+    background: var(--color-backdrop);
+    opacity: 0;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      overlay var(--duration-base) allow-discrete,
+      display var(--duration-base) allow-discrete;
+  }
+
+  .dialog[open],
+  .dialog[open]::backdrop {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      transform: translateY(var(--space-2));
+    }
+
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  :global(html:has([data-prompt-dialog][open])) {
+    overflow: hidden;
+  }
+
+  .content {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .title {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .close {
+    display: grid;
+    place-items: center;
+    width: var(--size-control);
+    height: var(--size-control);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .description {
+    color: var(--color-text-muted);
+    text-wrap: pretty;
+  }
+
+  .guide {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 0.2em;
+  }
+
+  .prompt {
+    padding: var(--space-4);
+    border: var(--border-hairline) solid var(--color-line);
+    border-radius: var(--radius-sm);
+    background: var(--color-sunken);
+    font-size: var(--text-xs);
+    line-height: var(--leading-code);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .copy {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--size-control-lg);
+    padding-inline: var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-fast) var(--ease-out);
+  }
+
+  .copy :global(.check) {
+    color: inherit;
+  }
+
+  .labels {
+    display: grid;
+    text-align: start;
+  }
+
+  .labels > * {
+    grid-area: 1 / 1;
+  }
+
+  .done,
+  .copy[data-copied] .idle {
+    visibility: hidden;
+  }
+
+  .copy[data-copied] .done {
+    visibility: visible;
+  }
+
+  @media (hover: hover) {
+    .open:hover {
+      box-shadow:
+        0 0 0 var(--border-hairline) var(--color-line-strong),
+        var(--shadow-raised);
+    }
+
+    .close:hover {
+      background: var(--color-hover);
+      color: var(--color-text);
+    }
+
+    .copy:hover {
+      opacity: var(--opacity-hover);
+    }
   }
 </style>
