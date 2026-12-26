@@ -5,8 +5,11 @@ import svelte from '@astrojs/svelte'
 import vue from '@astrojs/vue'
 import { defineConfig, fontProviders } from 'astro/config'
 
+import { SITE_URL } from './src/site.ts'
+
 // https://astro.build/config
 export default defineConfig({
+  site: SITE_URL,
   fonts: [
     {
       provider: fontProviders.fontsource(),
