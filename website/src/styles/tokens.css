@@ -7,6 +7,7 @@
   --color-sunken: light-dark(#f4f4f6, #0c0c0e);
   --color-hover: light-dark(#f0f0f3, #18181c);
   --color-raised: light-dark(#ffffff, #212127);
+  --color-backdrop: light-dark(#11111466, #000000a6);
 
   /* Color: lines */
   --color-line: light-dark(#e4e4e8, #212126);
@@ -82,6 +83,7 @@
 
   /* Sizes */
   --size-frame: 72rem;
+  --size-dialog: 32rem;
   --size-control: 2rem;
   --size-control-lg: 2.75rem;
   --size-strip: 3rem;
