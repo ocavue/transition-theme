@@ -25,7 +25,6 @@ function animateLayer(
   const animation = element.animate(keyframes, {
     ...timing,
     ...(reducedMotion ? { duration: 0 } : {}),
-    fill: 'both',
   })
   return [animation]
 }
