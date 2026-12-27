@@ -1,16 +1,23 @@
-import glitch from '../animations/glitch.ts?raw'
-import shigureUi from '../animations/shigure-ui.ts?raw'
+import { CUSTOM_ANIMATIONS } from '../components/animations.ts'
 
 import type { ExampleLine } from './lines.ts'
 
-function toLines(source: string): ExampleLine[] {
+const sources = import.meta.glob<string>('../animations/*.ts', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+
+function getLines(name: string): ExampleLine[] {
+  const source = sources[`../animations/${name}.ts`]
+  if (!source) throw new Error(`Missing the code of the animation "${name}"`)
   return source
     .trimEnd()
     .split('\n')
     .map((text) => ({ text }))
 }
 
-export const customAnimationLines: Record<string, ExampleLine[]> = {
-  glitch: toLines(glitch),
-  'shigure-ui': toLines(shigureUi),
-}
+export const customAnimationLines: Record<string, ExampleLine[]> =
+  Object.fromEntries(
+    CUSTOM_ANIMATIONS.map(({ name }) => [name, getLines(name)]),
+  )
