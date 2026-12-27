@@ -30,8 +30,8 @@ const PRESET_NAMES: AnimationName[] = [
 ]
 
 export const CUSTOM_ANIMATIONS: AnimationInfo[] = [
-  { name: 'glitch', exportName: 'glitch' },
   { name: 'shigure-ui', exportName: 'shigureUi' },
+  { name: 'glitch', exportName: 'glitch' },
   { name: 'liquid-fill', exportName: 'liquidFill' },
   { name: 'liquid-pools', exportName: 'liquidPools' },
   { name: 'polka-dots', exportName: 'polkaDots' },

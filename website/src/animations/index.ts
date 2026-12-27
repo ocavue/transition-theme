@@ -26,8 +26,8 @@ import { whipPan } from './whip-pan.ts'
 import { xorDiscs } from './xor-discs.ts'
 
 export const customAnimations: Partial<Record<string, TransitionAnimation>> = {
-  glitch,
   'shigure-ui': shigureUi,
+  glitch,
   'liquid-fill': liquidFill,
   'liquid-pools': liquidPools,
   'polka-dots': polkaDots,
