@@ -45,7 +45,7 @@ function setupTabs(tablist: HTMLElement): void {
     key: string,
     current: HTMLElement,
   ): HTMLElement | undefined => {
-    const visible = tabs.filter((tab) => !tab.hidden)
+    const visible = tabs.filter((tab) => tab.checkVisibility())
     if (key === 'Home') return visible[0]
     if (key === 'End') return visible.at(-1)
     const step = KEY_STEPS[key]

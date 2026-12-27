@@ -1,4 +1,5 @@
 ---
+import { animationCSS } from '../examples/animation-css.ts'
 import { highlightExamples } from '../examples/highlight.ts'
 import { examples as sources } from '../examples/index.ts'
 
@@ -9,7 +10,7 @@ import Section from './section.astro'
 const { examples, css } = await highlightExamples(sources)
 ---
 
-<style is:inline set:html={css}></style>
+<style is:inline set:html={css + animationCSS}></style>
 <Section id="usage" label="Usage">
   <div class="examples">
     <div class="frameworks" role="tablist" aria-label="Framework" data-tabs>

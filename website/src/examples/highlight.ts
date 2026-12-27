@@ -4,8 +4,6 @@ import {
 } from '@shikijs/transformers'
 import { codeToHtml, type ShikiTransformer } from 'shiki'
 
-import { DEFAULT_ANIMATION } from '../components/animations.ts'
-
 import type { ExampleLine } from './lines.ts'
 
 import type { Example, ExampleFile } from './index.ts'
@@ -22,9 +20,7 @@ function markAnimationLines(lines: ExampleLine[]): ShikiTransformer {
   return {
     line(node, line) {
       const animation = lines[line - 1]?.animation
-      if (!animation) return
-      node.properties['data-for-animation'] = animation
-      node.properties.hidden = animation !== DEFAULT_ANIMATION
+      if (animation) node.properties['data-for-animation'] = animation
     },
     code(node) {
       node.children = node.children.filter((child) => child.type === 'element')

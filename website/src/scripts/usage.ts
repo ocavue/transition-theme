@@ -7,29 +7,12 @@ import {
   subscribeSelection,
 } from './selection.ts'
 
-function showSelectedCode(selected: string): void {
-  for (const element of document.querySelectorAll<HTMLElement>(
-    '[data-for-animation]',
-  )) {
-    element.hidden = element.dataset.forAnimation !== selected
-  }
-
-  for (const block of document.querySelectorAll('[data-code]')) {
-    const lines = Array.from(block.querySelectorAll<HTMLElement>('.line'))
-    const button = block.querySelector<HTMLElement>('[data-copy]')
-    if (!button) continue
-    button.dataset.copy = lines
-      .filter((line) => !line.hidden)
-      .map((line) => line.textContent)
-      .join('\n')
-  }
-}
-
-function updateLiveToggles(selected: string): void {
+function updateLiveToggles(): void {
+  const animation = resolveAnimation(getSelectedAnimation()) ?? null
   for (const toggle of document.querySelectorAll<ThemeToggleElement>(
     'transition-theme-toggle[data-live-toggle]',
   )) {
-    toggle.animation = resolveAnimation(selected) ?? null
+    toggle.animation = animation
   }
 }
 
@@ -42,11 +25,5 @@ for (const toggle of document.querySelectorAll<HTMLButtonElement>(
   })
 }
 
-function showSelection(): void {
-  const selected = getSelectedAnimation()
-  showSelectedCode(selected)
-  updateLiveToggles(selected)
-}
-
-subscribeSelection(showSelection)
-showSelection()
+subscribeSelection(updateLiveToggles)
+updateLiveToggles()

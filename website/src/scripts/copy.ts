@@ -2,9 +2,18 @@ const COPIED_MS = 1600
 
 const timers = new WeakMap<HTMLElement, number>()
 
+function getText(button: HTMLElement): string {
+  const block = button.closest('[data-code]')
+  if (!block) return button.dataset.copy ?? ''
+  return Array.from(block.querySelectorAll('.line'))
+    .filter((line) => line.checkVisibility())
+    .map((line) => line.textContent)
+    .join('\n')
+}
+
 async function copy(button: HTMLElement): Promise<void> {
   try {
-    await navigator.clipboard.writeText(button.dataset.copy ?? '')
+    await navigator.clipboard.writeText(getText(button))
   } catch {
     return
   }

@@ -1,7 +1,6 @@
 ---
 import type { HighlightedExample } from '../examples/highlight.ts'
 
-import { DEFAULT_ANIMATION } from './animations.ts'
 import CodeBlock from './code-block.astro'
 
 interface Props {
@@ -34,7 +33,6 @@ const files = example.files.map((file, i) => ({
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
             data-for-animation={file.animation}
-            hidden={file.animation && file.animation !== DEFAULT_ANIMATION}
           >
             {file.path}
           </button>
