@@ -28,18 +28,14 @@ export function mergeAnimations(template: Template): ExampleLine[] {
   })
 }
 
-export function getCode(lines: ExampleLine[], animation: string): string {
-  return lines
-    .filter((line) => !line.animation || line.animation === animation)
-    .map((line) => line.text)
-    .join('\n')
-}
-
 export function importAnimation(
   { name, exportName, preset }: AnimationInfo,
   directory = '.',
 ): string | false {
-  return !preset && `import { ${exportName} } from '${directory}/${name}.ts'`
+  return (
+    !preset &&
+    `import { ${exportName} } from '${directory}/${name}.ts' // [!code highlight]`
+  )
 }
 
 export function openToggle(

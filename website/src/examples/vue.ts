@@ -16,9 +16,11 @@ import { ThemeIcon, ThemeToggle } from 'transition-theme/vue'`,
   importAnimation(animation),
   `</script>
 
-<template>`,
+<template>
+  <!-- [!code highlight:start] -->`,
   openVueToggle(animation),
-  `    <ThemeIcon />
+  `  <!-- [!code highlight:end] -->
+    <ThemeIcon />
   </ThemeToggle>
 </template>`,
 ]
@@ -30,12 +32,16 @@ import { ThemeIcon, ThemeToggle } from 'transition-theme/vue'
 `,
   importAnimation(animation),
   !animation.preset && ``,
-  `useHead({ script: [{ innerHTML: themeScript }] })
+  `// [!code highlight:start]
+useHead({ script: [{ innerHTML: themeScript }] })
+// [!code highlight:end]
 </script>
 
-<template>`,
+<template>
+  <!-- [!code highlight:start] -->`,
   openVueToggle(animation),
-  `    <ThemeIcon />
+  `  <!-- [!code highlight:end] -->
+    <ThemeIcon />
   </ThemeToggle>
   <NuxtPage />
 </template>`,

@@ -11,7 +11,7 @@ export default defineConfig({
     plugin ? `    ${plugin},` : false,
     `    {
       name: 'theme-script',
-      transformIndexHtml: () => [{ tag: 'script', children: themeScript }],
+      transformIndexHtml: () => [{ tag: 'script', children: themeScript }], // [!code highlight]
     },
   ],
 })`,
