@@ -1,20 +1,19 @@
 import {
   transformerNotationHighlight,
+  transformerRemoveLineBreak,
   transformerStyleToClass,
 } from '@shikijs/transformers'
-import { codeToHtml, type ShikiTransformer } from 'shiki'
+import { createHighlighter, type ShikiTransformer } from 'shiki'
 
 import type { ExampleLine } from './lines.ts'
 
-import type { Example, ExampleFile } from './index.ts'
+import { examples, type ExampleFile } from './index.ts'
 
-export interface HighlightedFile extends ExampleFile {
-  html: string
-}
-
-export interface HighlightedExample extends Example {
-  files: HighlightedFile[]
-}
+const highlighter = await createHighlighter({
+  langs: ['astro', 'html', 'svelte', 'ts', 'tsx', 'vue'],
+  themes: ['min-light', 'min-dark'],
+})
+const colors = transformerStyleToClass({ classPrefix: 'c-' })
 
 function markAnimationLines(lines: ExampleLine[]): ShikiTransformer {
   return {
@@ -22,38 +21,31 @@ function markAnimationLines(lines: ExampleLine[]): ShikiTransformer {
       const animation = lines[line - 1]?.animation
       if (animation) node.properties['data-for-animation'] = animation
     },
-    code(node) {
-      node.children = node.children.filter((child) => child.type === 'element')
-    },
   }
 }
 
-export async function highlightExamples(
-  examples: Example[],
-): Promise<{ examples: HighlightedExample[]; css: string }> {
-  const colors = transformerStyleToClass({ classPrefix: 'c-' })
-
-  const highlightFile = async (file: ExampleFile): Promise<HighlightedFile> => {
-    const code = file.lines.map((line) => line.text).join('\n')
-    const html = await codeToHtml(code, {
-      lang: file.lang,
-      themes: { light: 'min-light', dark: 'min-dark' },
-      defaultColor: 'light-dark()',
-      rootStyle: false,
-      transformers: [
-        transformerNotationHighlight(),
-        markAnimationLines(file.lines),
-        colors,
-      ],
-    })
-    return { ...file, html }
-  }
-
-  const highlighted = await Promise.all(
-    examples.map(async (example) => ({
-      ...example,
-      files: await Promise.all(example.files.map(highlightFile)),
-    })),
-  )
-  return { examples: highlighted, css: colors.getCSS() }
+function highlightFile({ path, lang, lines, animation }: ExampleFile) {
+  const code = lines.map((line) => line.text).join('\n')
+  const html = highlighter.codeToHtml(code, {
+    lang,
+    themes: { light: 'min-light', dark: 'min-dark' },
+    defaultColor: 'light-dark()',
+    rootStyle: false,
+    transformers: [
+      transformerNotationHighlight(),
+      markAnimationLines(lines),
+      transformerRemoveLineBreak(),
+      colors,
+    ],
+  })
+  return { path, animation, html }
 }
+
+export const highlightedExamples = examples.map((example) => ({
+  ...example,
+  files: example.files.map(highlightFile),
+}))
+
+export type HighlightedExample = (typeof highlightedExamples)[number]
+
+export const colorCSS = colors.getCSS()
