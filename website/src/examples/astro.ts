@@ -25,7 +25,7 @@ export const astroLayout: Template = (animation) => [
     <script>
       import { handleToggleClick } from 'transition-theme'
 
-      import { ${animation.exportName} } from './${animation.name}'
+      import { ${animation.exportName} } from './${animation.name}.ts'
 
       const toggle = document.getElementById('theme-toggle')
       toggle?.addEventListener('click', (event) => {

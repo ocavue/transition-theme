@@ -1,4 +1,5 @@
 import { trackIndicator } from './segmented.ts'
+import { getSelectedAnimation, subscribeSelection } from './selection.ts'
 
 const KEY_STEPS: Partial<Record<string, number>> = {
   ArrowRight: 1,
@@ -24,27 +25,47 @@ function setupTabs(tablist: HTMLElement): void {
       document.getElementById(panelId)?.toggleAttribute('data-active', active)
     }
     moveIndicator()
-    selected.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
 
-  const getTargetIndex = (key: string, index: number): number | undefined => {
-    if (key === 'Home') return 0
-    if (key === 'End') return tabs.length - 1
+  const activate = (tab: HTMLElement) => {
+    select(tab)
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+
+  const showAnimationTab = () => {
+    const animation = getSelected()?.dataset.forAnimation
+    const selected = getSelectedAnimation()
+    if (!animation || animation === selected) return
+    const tab =
+      tabs.find((tab) => tab.dataset.forAnimation === selected) ?? tabs[0]
+    if (tab) select(tab)
+  }
+
+  const getTarget = (
+    key: string,
+    current: HTMLElement,
+  ): HTMLElement | undefined => {
+    const visible = tabs.filter((tab) => !tab.hidden)
+    if (key === 'Home') return visible[0]
+    if (key === 'End') return visible.at(-1)
     const step = KEY_STEPS[key]
     if (step === undefined) return undefined
-    return (index + step + tabs.length) % tabs.length
+    const index = visible.indexOf(current) + step + visible.length
+    return visible[index % visible.length]
   }
 
-  for (const [index, tab] of tabs.entries()) {
-    tab.addEventListener('click', () => select(tab))
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => activate(tab))
     tab.addEventListener('keydown', (event) => {
-      const target = tabs[getTargetIndex(event.key, index) ?? -1]
+      const target = getTarget(event.key, tab)
       if (!target) return
       event.preventDefault()
-      select(target)
+      activate(target)
       target.focus()
     })
   }
+
+  subscribeSelection(showAnimationTab)
 }
 
 for (const tablist of document.querySelectorAll<HTMLElement>('[data-tabs]')) {

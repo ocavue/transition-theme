@@ -10,7 +10,6 @@ const { id, label } = Astro.props
 <section id={id} class="section" aria-labelledby={`${id}-title`}>
   <header class="head">
     <h2 id={`${id}-title`} class="label">{label}</h2>
-    <div class="meta"><slot name="meta" /></div>
   </header>
   <slot />
 </section>
@@ -24,8 +23,6 @@ const { id, label } = Astro.props
   .head {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
     min-height: var(--size-strip);
     padding-inline: var(--space-gutter);
     border-bottom: var(--border-hairline) solid var(--color-line);
@@ -48,15 +45,5 @@ const { id, label } = Astro.props
     width: var(--size-dot);
     height: var(--size-dot);
     background: var(--color-accent);
-  }
-
-  .meta {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-width: 0;
-    color: var(--color-text-faint);
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
   }
 </style>

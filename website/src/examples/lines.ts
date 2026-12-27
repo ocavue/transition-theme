@@ -39,7 +39,7 @@ export function importAnimation(
   { name, exportName, preset }: AnimationInfo,
   directory = '.',
 ): string | false {
-  return !preset && `import { ${exportName} } from '${directory}/${name}'`
+  return !preset && `import { ${exportName} } from '${directory}/${name}.ts'`
 }
 
 export function openToggle(

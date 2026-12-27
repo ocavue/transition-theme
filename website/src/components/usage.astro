@@ -1,29 +1,12 @@
 ---
 import { examples } from '../examples/index.ts'
 
-import { CUSTOM_ANIMATIONS, getSourceUrl } from './animations.ts'
 import ExampleFiles from './example-files.astro'
-import Icon from './icon.astro'
 import LiveToggle from './live-toggle.astro'
 import Section from './section.astro'
 ---
 
 <Section id="usage" label="Usage">
-  <Fragment slot="meta">
-    {
-      CUSTOM_ANIMATIONS.map((animation) => (
-        <a
-          class="source"
-          href={getSourceUrl(animation)}
-          data-for-animation={animation.name}
-          hidden
-        >
-          {animation.name}.ts
-          <Icon name="arrow-up-right" />
-        </a>
-      ))
-    }
-  </Fragment>
   <div class="examples">
     <div class="frameworks" role="tablist" aria-label="Framework" data-tabs>
       <span class="indicator" data-indicator></span>
@@ -69,22 +52,6 @@ import Section from './section.astro'
 </script>
 
 <style>
-  .source {
-    display: flex;
-    align-items: center;
-    gap: var(--space-1);
-    color: var(--color-accent);
-  }
-
-  .source[hidden] {
-    display: none;
-  }
-
-  .source :global(.icon) {
-    width: var(--space-3);
-    height: var(--space-3);
-  }
-
   .frameworks {
     position: relative;
     display: flex;
@@ -136,11 +103,14 @@ import Section from './section.astro'
 
   .panels {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     min-width: 0;
+    height: var(--size-code-panel);
   }
 
   .panel {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     grid-area: 1 / 1;
     min-width: 0;
     opacity: 0;
@@ -168,7 +138,8 @@ import Section from './section.astro'
     .frameworks {
       flex-direction: column;
       overflow-x: visible;
-      padding-block: var(--space-3);
+      padding-block: var(--space-3)
+        calc(var(--space-3) + var(--size-control-lg) / 2);
       border-right: var(--border-hairline) solid var(--color-line);
       border-bottom: 0;
     }
@@ -177,6 +148,11 @@ import Section from './section.astro'
     .framework:first-of-type {
       padding-inline: var(--space-gutter);
       text-align: start;
+    }
+
+    .panels {
+      height: auto;
+      contain: size;
     }
 
     .indicator {
