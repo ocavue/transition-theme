@@ -50,7 +50,7 @@ function createMask(): string {
   const noise = createNoise()
   return drawMask(WIDTH, HEIGHT, (x, y) => {
     const slant = 0.13 * (y / HEIGHT)
-    const front = 0.41 + slant + 0.12 * (noise(x / 40, y / 40) - 0.5)
+    const front = 0.44 + slant + 0.1 * (noise(x / 40, y / 40) - 0.5)
     const density = 0.5 - (x / WIDTH - front) / 0.09
     return Math.random() < density ? 1 : 0
   })

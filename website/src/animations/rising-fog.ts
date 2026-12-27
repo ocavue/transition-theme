@@ -1,8 +1,8 @@
 import type { AnimationSpec } from 'transition-theme'
 
 const WIDTH = 200
-const HEIGHT = 420
-const DURATION = 1500
+const HEIGHT = 560
+const DURATION = 1800
 
 function createNoise(): (x: number, y: number) => number {
   const values = Array.from({ length: 64 * 64 }, () => Math.random())
@@ -49,8 +49,8 @@ function drawMask(
 function createMask(): string {
   const noise = createNoise()
   return drawMask(WIDTH, HEIGHT, (x, y) => {
-    const front = 0.5 - 0.36 * (noise(x / 26, y / 26) - 0.5)
-    return 0.5 + (y / HEIGHT - front) / 0.2
+    const front = 0.5 - 0.27 * (noise(x / 26, y / 26) - 0.5)
+    return 0.5 + (y / HEIGHT - front) / 0.15
   })
 }
 
@@ -58,7 +58,7 @@ let maskImage: string | undefined
 
 export function risingFog(): AnimationSpec {
   maskImage ??= createMask()
-  const mask = { maskImage, maskSize: '100% 300%', maskRepeat: 'no-repeat' }
+  const mask = { maskImage, maskSize: '100% 400%', maskRepeat: 'no-repeat' }
 
   return {
     new: {

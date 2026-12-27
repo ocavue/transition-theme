@@ -93,7 +93,7 @@ export function inkBleed(): AnimationSpec {
         { ...mask, maskPosition: '100% 0%' },
       ],
       duration: DURATION,
-      easing: `steps(${FRAMES - 1}, end)`,
+      easing: `steps(${FRAMES}, jump-none)`,
     },
   }
 }
