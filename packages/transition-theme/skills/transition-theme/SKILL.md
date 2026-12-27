@@ -128,7 +128,7 @@ Tailwind CSS needs configuration, because `dark:` follows the system theme by de
 
 ## Animations
 
-`animation` takes a name: `ripple` (default), `circle`, `mosaic`, `sweep`, `wipe`, `diagonal`, `blur`, `zoom`, `fade`, `diamond`, `hexagon`, `square`, `split`, `scanline`, `sparkle`, `heart`, `clock`, or `none`.
+`animation` takes a name: `ripple` (default), `circle`, `mosaic`, `sweep`, `wipe`, `diagonal`, `blur`, `zoom`, `fade`, `diamond`, `hexagon`, `square`, `split`, `scanline`, `sparkle`, `heart`, `clock`, `liquid-fill`, `liquid-pools`, `polka-dots`, `sonar-ping`, `venetian-blinds`, `wave-blinds`, `xor-discs`, `halftone-wave`, `bubble-pop`, `zipper`, `eye-blink`, `page-turn`, `whip-pan`, `card-flip`, `cube-turn`, or `none`.
 
 To set options, pass an object:
 
@@ -136,12 +136,12 @@ To set options, pass an object:
 - Vue: `:animation="{ name: 'circle', duration: 800 }"`
 - Custom element, as JSON: `animation='{"name":"circle","duration":800}'`
 
-| Option     | Value                                                                                                 | Not supported by                                    |
-| ---------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| `duration` | Milliseconds                                                                                          | `fade`, `none`                                      |
-| `easing`   | A CSS easing function                                                                                 | `fade`, `none`                                      |
-| `reverse`  | `true` plays the animation backward                                                                   | `blur`, `fade`, `none`                              |
-| `origin`   | `"pointer"` or `"center"` of the page. Default: `"center"` for `sparkle` and `zoom`, else `"pointer"` | `sweep`, `wipe`, `diagonal`, `blur`, `fade`, `none` |
+| Option     | Value                                                                                                                | Supported by                                                                                                                                                       |
+| ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `duration` | Milliseconds                                                                                                         | All except `fade` and `none`                                                                                                                                       |
+| `easing`   | A CSS easing function                                                                                                | All except `fade` and `none`                                                                                                                                       |
+| `reverse`  | `true` plays the animation backward                                                                                  | All except `blur`, `eye-blink`, `fade`, and `none`                                                                                                                 |
+| `origin`   | `"pointer"` or `"center"` of the page. Default: `"center"` for `polka-dots`, `sparkle`, and `zoom`, else `"pointer"` | `ripple`, `circle`, `mosaic`, `zoom`, `diamond`, `hexagon`, `square`, `split`, `scanline`, `sparkle`, `heart`, `clock`, `liquid-pools`, `polka-dots`, `sonar-ping` |
 
 A browser without the View Transition API changes the theme at once.
 

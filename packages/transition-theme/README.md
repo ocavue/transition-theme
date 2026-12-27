@@ -8,7 +8,7 @@ A light and dark theme toggle with animated [view transitions](https://developer
 
 **[Try every animation →](https://transition-theme.ocavue.com)**
 
-- **18 animations**, loaded on demand. Or write your own.
+- **33 animations**, loaded on demand. Or write your own.
 - **No flash on load.** The theme applies before the first paint.
 - **Follows the system theme** until the user picks one, then remembers the choice.
 
@@ -502,6 +502,9 @@ A browser without view transitions changes the theme at once.
 - `mosaic`: tiles that appear one after another
 - `scanline`: a line that opens up and down
 - `split`: a gap that opens to the left and the right
+- `liquid-pools`: two pools of liquid that spread and merge
+- `sonar-ping`: thin rings that race ahead of a circle
+- `polka-dots`: dots that swell until they touch
 
 **An edge moves across the page**
 
@@ -509,10 +512,25 @@ A browser without view transitions changes the theme at once.
 - `sweep`: a soft edge from the side closer to the click
 - `diagonal`: a slanted edge from the corner closest to the click
 
+**A pattern fills the page**
+
+- `liquid-fill`: liquid that sloshes up from the bottom
+- `halftone-wave`: comic-print dots that grow from the left to the right
+- `venetian-blinds`: slats that open one after another
+- `wave-blinds`: strips that drop one after another
+- `zipper`: two rows of teeth that close from the left to the right
+- `bubble-pop`: bubbles that pop open at random places
+- `xor-discs`: discs that switch the theme again where they overlap
+
 **The whole page changes**
 
 - `blur`: the old theme blurs into the new one
 - `zoom`: the new theme zooms in
+- `page-turn`: the old theme turns over like the page of a book
+- `card-flip`: the page flips over like a card
+- `cube-turn`: the page turns like a cube
+- `whip-pan`: the camera whips to the side
+- `eye-blink`: an eye closes on the old theme and opens on the new one
 - `fade`: a cross-fade
 - `none`: no animation
 
@@ -533,8 +551,8 @@ Pass an object to change how an animation plays:
 ```
 
 - `duration` and `easing` work with every animation except `fade` and `none`.
-- `origin` works with every shape and with `zoom`. The default is `"center"` for `sparkle` and `zoom`, and `"pointer"` for the others.
-- `reverse` works with every shape, every edge, and `zoom`.
+- `origin` works with every shape and with `zoom`. The default is `"center"` for `polka-dots`, `sparkle`, and `zoom`, and `"pointer"` for the others.
+- `reverse` works with every animation except `blur`, `eye-blink`, `fade`, and `none`.
 
 ### Your own animation
 
