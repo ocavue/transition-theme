@@ -70,18 +70,6 @@ const { html } = Astro.props
     color: var(--color-accent);
   }
 
-  :global(html[data-animation])
-    .code
-    :global(.line.highlighted[data-for-animation]) {
-    animation: line-flash var(--duration-flash) var(--ease-out);
-  }
-
-  @keyframes line-flash {
-    from {
-      background: var(--color-accent-line);
-    }
-  }
-
   .copy {
     position: sticky;
     top: var(--space-3);

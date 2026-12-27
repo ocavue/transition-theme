@@ -21,7 +21,6 @@
 
   /* Color: accent */
   --color-accent: light-dark(#3451d1, #8ea2ff);
-  --color-accent-line: light-dark(#3451d166, #8ea2ff66);
   --color-accent-soft: light-dark(#3451d114, #8ea2ff1f);
   --color-focus: var(--color-accent);
 
@@ -117,7 +116,6 @@
   --duration-fast: 120ms;
   --duration-base: 180ms;
   --duration-slow: 280ms;
-  --duration-flash: 900ms;
 
   /* Motion: easings */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -144,7 +142,6 @@
     --duration-fast: 0ms;
     --duration-base: 0ms;
     --duration-slow: 0ms;
-    --duration-flash: 0ms;
     --shift-press: 0rem;
     --scale-press: 1;
     --scale-hover: 1;
