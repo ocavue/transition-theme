@@ -7,12 +7,13 @@ import type {
 } from '../animations/types.ts'
 
 const STEPS = 20
-const ZOOM = 0.06
+const ZOOM = 0.1
 
 export default function whipPan(
-  { width }: AnimationGeometry,
+  { width, height }: AnimationGeometry,
   config?: BuiltinAnimationOptions<'whip-pan'>,
 ): AnimationSpec {
+  const blur = 0.025 * Math.min(width, height)
   const createKeyframes = (offset: number): Keyframe[] => {
     return Array.from({ length: STEPS + 1 }, (_, i) => {
       const progress = i / STEPS
@@ -20,7 +21,7 @@ export default function whipPan(
       const x = offset - 100 * easeInOut(progress)
       return {
         transform: `translateX(${x}%) scale(${1 + ZOOM * speed})`,
-        filter: `blur(${0.03 * width * speed}px)`,
+        filter: `blur(${blur * speed}px)`,
       }
     })
   }
