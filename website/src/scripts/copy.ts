@@ -23,6 +23,8 @@ async function copy(button: HTMLElement): Promise<void> {
   )
 }
 
-for (const button of document.querySelectorAll<HTMLElement>('[data-copy]')) {
-  button.addEventListener('click', () => void copy(button))
-}
+document.addEventListener('click', ({ target }) => {
+  if (!(target instanceof Element)) return
+  const button = target.closest<HTMLElement>('[data-copy]')
+  if (button) void copy(button)
+})

@@ -25,6 +25,21 @@ function showSelectedCode(selected: string): void {
   }
 }
 
+function showAnimationFile(selected: string): void {
+  const template = document.querySelector<HTMLTemplateElement>(
+    `template[data-animation-code="${CSS.escape(selected)}"]`,
+  )
+  for (const tab of document.querySelectorAll<HTMLElement>(
+    '[data-animation-directory]',
+  )) {
+    const panelId = tab.getAttribute('aria-controls') ?? ''
+    const code = template?.content.cloneNode(true)
+    tab.hidden = !code
+    tab.textContent = `${tab.dataset.animationDirectory}${selected}.ts`
+    document.getElementById(panelId)?.replaceChildren(...(code ? [code] : []))
+  }
+}
+
 function updateLiveToggles(selected: string): void {
   for (const toggle of document.querySelectorAll<ThemeToggleElement>(
     'transition-theme-toggle[data-live-toggle]',
@@ -45,6 +60,7 @@ for (const toggle of document.querySelectorAll<HTMLButtonElement>(
 function showSelection(): void {
   const selected = getSelectedAnimation()
   showSelectedCode(selected)
+  showAnimationFile(selected)
   updateLiveToggles(selected)
 }
 

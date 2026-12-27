@@ -1,5 +1,9 @@
 import { trackIndicator } from './segmented.ts'
-import { getSelectedAnimation, subscribeSelection } from './selection.ts'
+import {
+  getSelectedAnimation,
+  isCustomAnimation,
+  subscribeSelection,
+} from './selection.ts'
 
 const KEY_STEPS: Partial<Record<string, number>> = {
   ArrowRight: 1,
@@ -32,13 +36,12 @@ function setupTabs(tablist: HTMLElement): void {
     tab.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }
 
-  const showAnimationTab = () => {
-    const animation = getSelected()?.dataset.forAnimation
-    const selected = getSelectedAnimation()
-    if (!animation || animation === selected) return
-    const tab =
-      tabs.find((tab) => tab.dataset.forAnimation === selected) ?? tabs[0]
-    if (tab) select(tab)
+  const leaveAnimationTab = () => {
+    const directory = getSelected()?.dataset.animationDirectory
+    if (directory === undefined) return
+    if (isCustomAnimation(getSelectedAnimation())) return
+    const [first] = tabs
+    if (first) select(first)
   }
 
   const getTarget = (
@@ -65,7 +68,7 @@ function setupTabs(tablist: HTMLElement): void {
     })
   }
 
-  subscribeSelection(showAnimationTab)
+  subscribeSelection(leaveAnimationTab)
 }
 
 for (const tablist of document.querySelectorAll<HTMLElement>('[data-tabs]')) {

@@ -1,7 +1,6 @@
 ---
 import type { Example } from '../examples/index.ts'
 
-import { DEFAULT_ANIMATION } from './animations.ts'
 import CodeBlock from './code-block.astro'
 
 interface Props {
@@ -13,6 +12,7 @@ const files = example.files.map((file, i) => ({
   ...file,
   id: `${example.id}-file-${i}`,
 }))
+const animationId = `${example.id}-animation`
 ---
 
 <div class="example">
@@ -33,13 +33,23 @@ const files = example.files.map((file, i) => ({
             aria-controls={`panel-${file.id}`}
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
-            data-for-animation={file.animation}
-            hidden={file.animation && file.animation !== DEFAULT_ANIMATION}
           >
             {file.path}
           </button>
         ))
       }
+      <button
+        type="button"
+        class="file"
+        role="tab"
+        id={`tab-${animationId}`}
+        aria-controls={`panel-${animationId}`}
+        aria-selected="false"
+        tabindex="-1"
+        data-animation-directory={example.animationDirectory}
+        hidden
+      >
+      </button>
     </div>
     <div class="live"><slot /></div>
   </div>
@@ -57,6 +67,13 @@ const files = example.files.map((file, i) => ({
         </div>
       ))
     }
+    <div
+      class="panel"
+      role="tabpanel"
+      id={`panel-${animationId}`}
+      aria-labelledby={`tab-${animationId}`}
+    >
+    </div>
   </div>
 </div>
 

@@ -43,6 +43,10 @@ export function subscribeSelection(callback: () => void): () => void {
   return () => controller.abort()
 }
 
+export function isCustomAnimation(name: string): boolean {
+  return Object.hasOwn(customAnimations, name)
+}
+
 export function resolveAnimation(name: string): AnimationInput | undefined {
   const preset = ANIMATIONS.find((animation) => animation.name === name)?.preset
   return preset ?? customAnimations[name]

@@ -1,6 +1,8 @@
 ---
+import { customAnimationCode } from '../examples/custom.ts'
 import { examples } from '../examples/index.ts'
 
+import CodeBlock from './code-block.astro'
 import ExampleFiles from './example-files.astro'
 import LiveToggle from './live-toggle.astro'
 import Section from './section.astro'
@@ -44,6 +46,13 @@ import Section from './section.astro'
       }
     </div>
   </div>
+  {
+    customAnimationCode.map(({ name, lines }) => (
+      <template data-animation-code={name}>
+        <CodeBlock lines={lines} lang="ts" />
+      </template>
+    ))
+  }
 </Section>
 
 <script>
