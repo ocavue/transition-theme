@@ -2,7 +2,7 @@ import type { AnimationSpec } from 'transition-theme'
 
 const WIDTH = 1500
 const HEIGHT = 420
-const DURATION = 1200
+const DURATION = 800
 
 function createNoise(): (x: number, y: number) => number {
   const values = Array.from({ length: 64 * 64 }, () => Math.random())
@@ -69,7 +69,7 @@ export function sandSweep(): AnimationSpec {
         { ...mask, maskPosition: '0% 0%' },
       ],
       duration: DURATION,
-      easing: 'cubic-bezier(0.45, 0, 0.55, 1)',
+      easing: 'linear',
     },
   }
 }

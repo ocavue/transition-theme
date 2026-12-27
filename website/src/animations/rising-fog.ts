@@ -2,7 +2,7 @@ import type { AnimationSpec } from 'transition-theme'
 
 const WIDTH = 200
 const HEIGHT = 560
-const DURATION = 1800
+const DURATION = 1600
 
 function createNoise(): (x: number, y: number) => number {
   const values = Array.from({ length: 64 * 64 }, () => Math.random())
@@ -67,7 +67,7 @@ export function risingFog(): AnimationSpec {
         { ...mask, maskPosition: '0% 100%' },
       ],
       duration: DURATION,
-      easing: 'cubic-bezier(0.4, 0, 0.6, 1)',
+      easing: 'linear',
     },
   }
 }
