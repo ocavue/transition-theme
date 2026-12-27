@@ -19,6 +19,12 @@ const { lines, lang } = Astro.props
 const code = lines.map((line) => line.text).join('\n')
 
 const transformer: Transformer = {
+  preprocess(_code, options) {
+    // Shiki sets the theme's background as an inline style on `<pre>`. Turn it
+    // off so that the background of the site shows through. Astro's `<Code>` has
+    // no prop for this option.
+    options.rootStyle = false
+  },
   line(node, line) {
     const animation = lines[line - 1]?.animation
     if (!animation) return
@@ -35,7 +41,8 @@ const transformer: Transformer = {
   <Code
     code={code}
     lang={lang}
-    theme="css-variables"
+    themes={{ light: 'min-light', dark: 'min-dark' }}
+    defaultColor="light-dark()"
     wrap={null}
     transformers={[transformer]}
   />
@@ -46,9 +53,6 @@ const transformer: Transformer = {
 
 <style>
   .code {
-    --pad-start: var(--space-4);
-    --pad-end: var(--space-gutter);
-
     display: grid;
     grid-template-columns: minmax(max-content, 1fr);
     height: 100%;
@@ -75,13 +79,11 @@ const transformer: Transformer = {
 
   .code :global(code) {
     display: block;
-    width: max-content;
-    min-width: 100%;
   }
 
   .code :global(.line) {
     display: block;
-    padding-inline: var(--pad-start) var(--pad-end);
+    padding-inline: var(--space-4) var(--space-gutter);
   }
 
   .code :global(.line[hidden]) {

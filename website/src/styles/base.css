@@ -98,20 +98,6 @@ pre {
   display: block;
 }
 
-.astro-code {
-  --astro-code-foreground: var(--color-syntax-text);
-  --astro-code-background: transparent;
-  --astro-code-token-comment: var(--color-syntax-comment);
-  --astro-code-token-punctuation: var(--color-syntax-punctuation);
-  --astro-code-token-keyword: var(--color-syntax-keyword);
-  --astro-code-token-function: var(--color-syntax-function);
-  --astro-code-token-string: var(--color-syntax-string);
-  --astro-code-token-string-expression: var(--color-syntax-string);
-  --astro-code-token-constant: var(--color-syntax-constant);
-  --astro-code-token-parameter: var(--color-syntax-text);
-  --astro-code-token-link: var(--color-syntax-keyword);
-}
-
 @media (prefers-reduced-motion: reduce) {
   ::view-transition {
     display: none;
