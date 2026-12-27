@@ -54,7 +54,7 @@ export function hilbertCurve({
   const cellHeight = height / SIZE
 
   const createSegment = (i: number, head: number, thickness: number) => {
-    const drawn = Math.min(Math.max(head - i, 0), 1)
+    const drawn = getProgress(head, i, i + 1)
     const [startX, startY] = getCell(i)
     const [endX, endY] = getCell(i + 1)
     const x = startX + (endX - startX) * drawn
