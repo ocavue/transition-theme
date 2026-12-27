@@ -5,7 +5,7 @@ type Point = [x: number, y: number]
 const STEPS = 36
 const BLADES = 8
 const ARC_POINTS = 6
-const TURN = 0.75 * Math.PI
+const TURN = 0.5 * Math.PI
 const DURATION = 1000
 
 function easeInOut(progress: number): number {
