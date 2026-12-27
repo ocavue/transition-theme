@@ -49,9 +49,6 @@ function createSpec(
 }
 
 export function shigureUi(geometry: AnimationGeometry): AnimationSpec {
-  if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    return {}
-  }
   return createSpec(geometry, getTiming())
 }
 

@@ -18,13 +18,9 @@ function animateLayer(
   layer: AnimationLayerSpec | undefined,
 ): Animation[] {
   if (!layer) return []
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)',
-  ).matches
   const { keyframes, ...timing } = layer
   const animation = element.animate(keyframes, {
     ...timing,
-    ...(reducedMotion ? { duration: 0 } : {}),
     fill: 'backwards',
   })
   return [animation]
