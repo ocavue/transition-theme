@@ -8,7 +8,10 @@ function getRandom(range: number): string {
   return ((Math.random() - 0.5) * range).toFixed(2)
 }
 
-export function earthquake({ width }: AnimationGeometry): AnimationSpec {
+export function earthquake({
+  width,
+  height,
+}: AnimationGeometry): AnimationSpec {
   const shakes = Array.from({ length: SHAKES + 1 }, (_, i): Keyframe => {
     const strength = i / SHAKES
     const x = getRandom(0.05 * width * strength)
@@ -22,11 +25,13 @@ export function earthquake({ width }: AnimationGeometry): AnimationSpec {
     }
   })
 
+  const fall = 1.1 * height + 0.08 * width
+
   return {
     old: {
       keyframes: [
         ...shakes,
-        { zIndex: 1, transform: 'translate(0px, 118%) rotate(9deg)' },
+        { zIndex: 1, transform: `translate(0px, ${fall}px) rotate(9deg)` },
       ],
       duration: DURATION,
       easing: 'linear',
