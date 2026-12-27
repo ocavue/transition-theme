@@ -19,8 +19,11 @@ const { lines, lang } = Astro.props
 const code = lines.map((line) => line.text).join('\n')
 
 const transformer: Transformer = {
-  pre(node) {
-    delete node.properties.style
+  preprocess(_code, options) {
+    // Shiki sets the theme's background as an inline style on `<pre>`. Turn it
+    // off so that the background of the site shows through. Astro's `<Code>` has
+    // no prop for this option.
+    options.rootStyle = false
   },
   line(node, line) {
     const animation = lines[line - 1]?.animation
