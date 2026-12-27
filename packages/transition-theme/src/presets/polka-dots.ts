@@ -1,5 +1,5 @@
 import { createGrid } from '../animations/grid.ts'
-import { applyOrigin } from '../animations/origin.ts'
+import { applyOrigin, getReach } from '../animations/origin.ts'
 import { createCircle, createPathKeyframes } from '../animations/path.ts'
 import { easeInOut, getProgress } from '../animations/progress.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
@@ -21,7 +21,7 @@ export default function polkaDots(
     geometry,
     config?.origin ?? 'center',
   )
-  const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
+  const reach = getReach({ width, height, x, y })
   const { centers, cellWidth, cellHeight } = createGrid(width, height, DOTS)
   const radius = Math.hypot(cellWidth, cellHeight) * 0.52
 

@@ -1,4 +1,4 @@
-import { applyOrigin } from '../animations/origin.ts'
+import { applyOrigin, getReach } from '../animations/origin.ts'
 import {
   createCircle,
   createPathKeyframes,
@@ -25,7 +25,7 @@ export default function sonarPing(
     geometry,
     config?.origin ?? 'pointer',
   )
-  const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
+  const reach = getReach({ width, height, x, y })
   const thickness = Math.max(2, reach * 0.012)
 
   const getPath = (progress: number) => {

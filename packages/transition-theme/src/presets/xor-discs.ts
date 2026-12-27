@@ -1,3 +1,4 @@
+import { getReach } from '../animations/origin.ts'
 import { createCircle } from '../animations/path.ts'
 import { easeInOut, getProgress } from '../animations/progress.ts'
 import { createRevealSpec } from '../animations/reveal.ts'
@@ -26,7 +27,7 @@ export default function xorDiscs(
     const discs = DISCS.map((disc) => {
       const x = disc.x * width
       const y = disc.y * height
-      const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
+      const reach = getReach({ width, height, x, y })
       const grown = getProgress(progress, disc.delay, disc.delay + GROW_RATIO)
       return createCircle(x, y, 1.02 * reach * easeInOut(grown))
     })

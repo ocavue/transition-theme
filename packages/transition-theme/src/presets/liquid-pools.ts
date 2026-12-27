@@ -1,4 +1,4 @@
-import { applyOrigin } from '../animations/origin.ts'
+import { applyOrigin, getReach } from '../animations/origin.ts'
 import {
   createPathKeyframes,
   createPolygon,
@@ -42,7 +42,7 @@ export default function liquidPools(
     geometry,
     config?.origin ?? 'pointer',
   )
-  const reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y))
+  const reach = getReach({ width, height, x, y })
 
   const getPath = (progress: number) => {
     const wobble = 0.24 - 0.14 * progress
