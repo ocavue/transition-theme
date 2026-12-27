@@ -62,10 +62,9 @@ for (const preview of document.querySelectorAll<HTMLElement>(
   }
 
   const clearIfReversed = () => {
-    const reversed = animations?.every(
-      ({ playbackRate, playState }) =>
-        playbackRate < 0 && playState === 'finished',
-    )
+    const reversed = animations?.every((animation) => {
+      return animation.playbackRate < 0 && animation.playState === 'finished'
+    })
     if (!animations || !reversed) return
     for (const animation of animations) animation.cancel()
     animations = undefined
