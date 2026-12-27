@@ -25,15 +25,6 @@
   --color-accent-soft: light-dark(#3451d114, #8ea2ff1f);
   --color-focus: var(--color-accent);
 
-  /* Color: syntax */
-  --color-syntax-text: var(--color-text);
-  --color-syntax-comment: var(--color-text-faint);
-  --color-syntax-punctuation: var(--color-text-muted);
-  --color-syntax-keyword: light-dark(#3451d1, #8ea2ff);
-  --color-syntax-function: light-dark(#7a3fc4, #c4a1ff);
-  --color-syntax-string: light-dark(#0f7b6c, #6fd3bf);
-  --color-syntax-constant: light-dark(#a4590b, #e3b574);
-
   /* Font families */
   --font-sans: var(--font-geist);
   --font-mono: var(--font-geist-mono);
