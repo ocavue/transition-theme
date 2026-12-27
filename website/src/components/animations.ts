@@ -1,7 +1,5 @@
 import type { AnimationName } from 'transition-theme'
 
-import { GITHUB_URL } from '../site.ts'
-
 export interface AnimationInfo {
   name: string
   exportName: string
@@ -40,7 +38,3 @@ export const ANIMATIONS: AnimationInfo[] = [
   ...PRESET_NAMES.map((name) => ({ name, exportName: name, preset: name })),
   ...CUSTOM_ANIMATIONS,
 ]
-
-export function getSourceUrl(animation: AnimationInfo): string {
-  return `${GITHUB_URL}/blob/master/website/src/animations/${animation.name}.ts`
-}

@@ -1,4 +1,5 @@
 import { astroLayout } from './astro.ts'
+import { customAnimationLines } from './custom.ts'
 import { jsxApp } from './jsx.ts'
 import { mergeAnimations, type ExampleLine, type Template } from './lines.ts'
 import {
@@ -19,6 +20,7 @@ export interface ExampleFile {
   path: string
   lang: 'astro' | 'html' | 'svelte' | 'ts' | 'tsx' | 'vue'
   lines: ExampleLine[]
+  animation?: string
 }
 
 export interface Example {
@@ -36,6 +38,15 @@ function file(
   return { path, lang, lines: mergeAnimations(template) }
 }
 
+function animationFiles(directory = ''): ExampleFile[] {
+  return Object.entries(customAnimationLines).map(([animation, lines]) => ({
+    path: `${directory}${animation}.ts`,
+    lang: 'ts',
+    lines,
+    animation,
+  }))
+}
+
 function viteConfigFile(importPlugin?: string, plugin?: string): ExampleFile {
   return file('vite.config.ts', 'ts', viteConfig(importPlugin, plugin))
 }
@@ -47,6 +58,7 @@ export const examples: Example[] = [
     entry: 'react',
     files: [
       file('src/App.tsx', 'tsx', jsxApp('react')),
+      ...animationFiles('src/'),
       viteConfigFile(`import react from '@vitejs/plugin-react'`, 'react()'),
     ],
   },
@@ -57,19 +69,26 @@ export const examples: Example[] = [
     files: [
       file('app/layout.tsx', 'tsx', nextLayout),
       file('app/theme-button.tsx', 'tsx', nextButton),
+      ...animationFiles('app/'),
     ],
   },
   {
     id: 'react-router',
     name: 'React Router',
     entry: 'react',
-    files: [file('app/root.tsx', 'tsx', reactRouterRoot)],
+    files: [
+      file('app/root.tsx', 'tsx', reactRouterRoot),
+      ...animationFiles('app/'),
+    ],
   },
   {
     id: 'tanstack-start',
     name: 'TanStack Start',
     entry: 'react',
-    files: [file('src/routes/__root.tsx', 'tsx', tanstackRoot)],
+    files: [
+      file('src/routes/__root.tsx', 'tsx', tanstackRoot),
+      ...animationFiles('src/'),
+    ],
   },
   {
     id: 'vue',
@@ -77,6 +96,7 @@ export const examples: Example[] = [
     entry: 'vue',
     files: [
       file('src/App.vue', 'vue', vueApp),
+      ...animationFiles('src/'),
       viteConfigFile(`import vue from '@vitejs/plugin-vue'`, 'vue()'),
     ],
   },
@@ -84,7 +104,7 @@ export const examples: Example[] = [
     id: 'nuxt',
     name: 'Nuxt',
     entry: 'vue',
-    files: [file('app/app.vue', 'vue', nuxtApp)],
+    files: [file('app/app.vue', 'vue', nuxtApp), ...animationFiles('app/')],
   },
   {
     id: 'svelte',
@@ -92,6 +112,7 @@ export const examples: Example[] = [
     entry: 'svelte',
     files: [
       file('src/App.svelte', 'svelte', svelteApp),
+      ...animationFiles('src/'),
       viteConfigFile(
         `import { svelte } from '@sveltejs/vite-plugin-svelte'`,
         'svelte()',
@@ -102,13 +123,19 @@ export const examples: Example[] = [
     id: 'sveltekit',
     name: 'SvelteKit',
     entry: 'svelte',
-    files: [file('src/routes/+layout.svelte', 'svelte', svelteKitLayout)],
+    files: [
+      file('src/routes/+layout.svelte', 'svelte', svelteKitLayout),
+      ...animationFiles('src/routes/'),
+    ],
   },
   {
     id: 'astro',
     name: 'Astro',
     entry: 'astro',
-    files: [file('src/layouts/layout.astro', 'astro', astroLayout)],
+    files: [
+      file('src/layouts/layout.astro', 'astro', astroLayout),
+      ...animationFiles('src/layouts/'),
+    ],
   },
   {
     id: 'preact',
@@ -116,6 +143,7 @@ export const examples: Example[] = [
     entry: 'preact',
     files: [
       file('src/App.tsx', 'tsx', jsxApp('preact')),
+      ...animationFiles('src/'),
       viteConfigFile(`import preact from '@preact/preset-vite'`, 'preact()'),
     ],
   },
@@ -125,6 +153,7 @@ export const examples: Example[] = [
     entry: 'solid',
     files: [
       file('src/App.tsx', 'tsx', jsxApp('solid')),
+      ...animationFiles('src/'),
       viteConfigFile(`import solid from '@solidjs/vite-plugin'`, 'solid()'),
     ],
   },
@@ -132,6 +161,10 @@ export const examples: Example[] = [
     id: 'web',
     name: 'Web Component',
     entry: 'web',
-    files: [file('index.html', 'html', webPage), viteConfigFile()],
+    files: [
+      file('index.html', 'html', webPage),
+      ...animationFiles(),
+      viteConfigFile(),
+    ],
   },
 ]

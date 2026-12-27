@@ -9,7 +9,7 @@ export const webPage: Template = ({ name, exportName, preset }) => [
 
 <script type="module">
   import { registerCustomElement } from 'transition-theme/web'`,
-  !preset && `\n  import { ${exportName} } from './${name}.js'`,
+  !preset && `\n  import { ${exportName} } from './${name}.ts'`,
   `
   registerCustomElement()`,
   !preset &&
