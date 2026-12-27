@@ -1,17 +1,19 @@
 ---
-import { examples } from '../examples/index.ts'
+import { animationCSS } from '../examples/animation-css.ts'
+import { colorCSS, highlightedExamples } from '../examples/highlight.ts'
 
 import ExampleFiles from './example-files.astro'
 import LiveToggle from './live-toggle.astro'
 import Section from './section.astro'
 ---
 
+<style is:inline set:html={colorCSS + animationCSS}></style>
 <Section id="usage" label="Usage">
   <div class="examples">
     <div class="frameworks" role="tablist" aria-label="Framework" data-tabs>
       <span class="indicator" data-indicator></span>
       {
-        examples.map((example, i) => (
+        highlightedExamples.map((example, i) => (
           <button
             type="button"
             class="framework"
@@ -28,7 +30,7 @@ import Section from './section.astro'
     </div>
     <div class="panels">
       {
-        examples.map((example, i) => (
+        highlightedExamples.map((example, i) => (
           <div
             class="panel"
             role="tabpanel"
@@ -115,11 +117,13 @@ import Section from './section.astro'
     min-width: 0;
     opacity: 0;
     visibility: hidden;
+    content-visibility: hidden;
   }
 
   .panel[data-active] {
     opacity: 1;
     visibility: visible;
+    content-visibility: visible;
     transition: opacity var(--duration-base) var(--ease-out);
   }
 

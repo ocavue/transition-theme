@@ -6,6 +6,7 @@ import '../styles/live-toggle.css'
 import { Font } from 'astro:assets'
 import { ThemeScript } from 'transition-theme/astro'
 
+import { DEFAULT_ANIMATION } from '../components/animations.ts'
 import { SITE_DESCRIPTION, SITE_TITLE } from '../site.ts'
 
 interface Props {
@@ -19,7 +20,7 @@ const image = new URL('/og.png', Astro.site)
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-animation={DEFAULT_ANIMATION}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

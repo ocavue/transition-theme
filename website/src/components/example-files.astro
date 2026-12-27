@@ -1,11 +1,10 @@
 ---
-import type { Example } from '../examples/index.ts'
+import type { HighlightedExample } from '../examples/highlight.ts'
 
-import { DEFAULT_ANIMATION } from './animations.ts'
 import CodeBlock from './code-block.astro'
 
 interface Props {
-  example: Example
+  example: HighlightedExample
 }
 
 const { example } = Astro.props
@@ -34,7 +33,6 @@ const files = example.files.map((file, i) => ({
             aria-selected={i === 0 ? 'true' : 'false'}
             tabindex={i === 0 ? 0 : -1}
             data-for-animation={file.animation}
-            hidden={file.animation && file.animation !== DEFAULT_ANIMATION}
           >
             {file.path}
           </button>
@@ -53,7 +51,7 @@ const files = example.files.map((file, i) => ({
           aria-labelledby={`tab-${file.id}`}
           data-active={i === 0 ? '' : undefined}
         >
-          <CodeBlock lines={file.lines} lang={file.lang} />
+          <CodeBlock html={file.html} />
         </div>
       ))
     }
@@ -119,10 +117,12 @@ const files = example.files.map((file, i) => ({
     grid-area: 1 / 1;
     min-width: 0;
     visibility: hidden;
+    content-visibility: hidden;
   }
 
   .panel[data-active] {
     visibility: inherit;
+    content-visibility: visible;
   }
 
   @media (hover: hover) {

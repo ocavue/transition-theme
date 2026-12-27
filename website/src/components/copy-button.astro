@@ -1,14 +1,8 @@
 ---
 import CopyIcon from './copy-icon.astro'
-
-interface Props {
-  text: string
-}
-
-const { text } = Astro.props
 ---
 
-<button type="button" class="copy" data-copy={text} title="Copy">
+<button type="button" class="copy" data-copy title="Copy">
   <CopyIcon />
   <span class="visually-hidden">Copy</span>
   <span class="visually-hidden" role="status" data-copy-status></span>
