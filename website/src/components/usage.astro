@@ -1,11 +1,15 @@
 ---
-import { examples } from '../examples/index.ts'
+import { highlightExamples } from '../examples/highlight.ts'
+import { examples as sources } from '../examples/index.ts'
 
 import ExampleFiles from './example-files.astro'
 import LiveToggle from './live-toggle.astro'
 import Section from './section.astro'
+
+const { examples, css } = await highlightExamples(sources)
 ---
 
+<style is:inline set:html={css}></style>
 <Section id="usage" label="Usage">
   <div class="examples">
     <div class="frameworks" role="tablist" aria-label="Framework" data-tabs>

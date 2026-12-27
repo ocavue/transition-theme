@@ -1,11 +1,11 @@
 ---
-import type { Example } from '../examples/index.ts'
+import type { HighlightedExample } from '../examples/highlight.ts'
 
 import { DEFAULT_ANIMATION } from './animations.ts'
 import CodeBlock from './code-block.astro'
 
 interface Props {
-  example: Example
+  example: HighlightedExample
 }
 
 const { example } = Astro.props
@@ -53,7 +53,7 @@ const files = example.files.map((file, i) => ({
           aria-labelledby={`tab-${file.id}`}
           data-active={i === 0 ? '' : undefined}
         >
-          <CodeBlock lines={file.lines} lang={file.lang} />
+          <CodeBlock html={file.html} />
         </div>
       ))
     }

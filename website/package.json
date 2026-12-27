@@ -21,6 +21,7 @@
     "preact": "^11.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "shiki": "^4.8.2",
     "solid-js": "^2.0.6",
     "svelte": "^5.63.0",
     "transition-theme": "workspace:*",

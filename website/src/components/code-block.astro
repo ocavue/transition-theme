@@ -1,52 +1,15 @@
 ---
-import { transformerNotationHighlight } from '@shikijs/transformers'
-import { Code } from 'astro:components'
-import type { ComponentProps } from 'astro/types'
-
-import type { ExampleLine } from '../examples/lines.ts'
-
-import { DEFAULT_ANIMATION } from './animations.ts'
 import CopyButton from './copy-button.astro'
 
-type CodeProps = ComponentProps<typeof Code>
-type Transformer = NonNullable<CodeProps['transformers']>[number]
-
 interface Props {
-  lines: ExampleLine[]
-  lang: CodeProps['lang']
+  html: string
 }
 
-const { lines, lang } = Astro.props
-const code = lines.map((line) => line.text).join('\n')
-
-const transformer: Transformer = {
-  preprocess(_code, options) {
-    // Shiki sets the theme's background as an inline style on `<pre>`. Turn it
-    // off so that the background of the site shows through. Astro's `<Code>` has
-    // no prop for this option.
-    options.rootStyle = false
-  },
-  line(node, line) {
-    const animation = lines[line - 1]?.animation
-    if (!animation) return
-    node.properties['data-for-animation'] = animation
-    node.properties.hidden = animation !== DEFAULT_ANIMATION
-  },
-  code(node) {
-    node.children = node.children.filter((child) => child.type === 'element')
-  },
-}
+const { html } = Astro.props
 ---
 
 <div class="code" data-code>
-  <Code
-    code={code}
-    lang={lang}
-    themes={{ light: 'min-light', dark: 'min-dark' }}
-    defaultColor="light-dark()"
-    wrap={null}
-    transformers={[transformerNotationHighlight(), transformer]}
-  />
+  <Fragment set:html={html} />
   <div class="copy">
     <CopyButton text="" />
   </div>
