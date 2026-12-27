@@ -36,6 +36,7 @@ const transformer: Transformer = {
     code={code}
     lang={lang}
     theme="css-variables"
+    wrap={null}
     transformers={[transformer]}
   />
   <div class="copy">
@@ -48,23 +49,28 @@ const transformer: Transformer = {
     --pad-start: var(--space-4);
     --pad-end: var(--space-gutter);
 
-    position: relative;
-    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr);
     height: 100%;
+    overflow: auto;
     font-size: var(--text-sm);
     line-height: var(--leading-code);
   }
 
+  .code:has(> :global(pre:focus-visible)) {
+    outline: var(--border-focus) solid var(--color-focus);
+    outline-offset: calc(var(--border-focus) * -1);
+  }
+
   .code :global(pre) {
-    height: 100%;
+    grid-area: 1 / 1;
     padding-block: var(--space-5);
-    overflow: auto;
     counter-reset: line;
     tab-size: 2;
   }
 
   .code :global(pre:focus-visible) {
-    outline-offset: calc(var(--border-focus) * -1);
+    outline: none;
   }
 
   .code :global(code) {
@@ -113,10 +119,10 @@ const transformer: Transformer = {
   }
 
   .copy {
-    position: absolute;
+    position: sticky;
     top: var(--space-3);
     right: var(--space-3);
-    border-radius: var(--radius-sm);
-    box-shadow: 0 0 0 var(--space-2) var(--color-surface);
+    grid-area: 1 / 1;
+    place-self: start end;
   }
 </style>
