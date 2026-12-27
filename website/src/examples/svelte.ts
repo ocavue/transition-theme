@@ -12,9 +12,11 @@ export const svelteApp: Template = (animation) => [
   import { ThemeIcon, ThemeToggle } from 'transition-theme/svelte'`,
   importInScript(animation),
   `</script>
-`,
+
+<!-- [!code highlight:start] -->`,
   openToggle(animation),
-  `  <ThemeIcon />
+  `<!-- [!code highlight:end] -->
+  <ThemeIcon />
 </ThemeToggle>`,
 ]
 
@@ -27,11 +29,15 @@ export const svelteKitLayout: Template = (animation) => [
 </script>
 
 <svelte:head>
+  <!-- [!code highlight:start] -->
   <ThemeScript />
+  <!-- [!code highlight:end] -->
 </svelte:head>
-`,
+
+<!-- [!code highlight:start] -->`,
   openToggle(animation),
-  `  <ThemeIcon />
+  `<!-- [!code highlight:end] -->
+  <ThemeIcon />
 </ThemeToggle>
 
 {@render children()}`,

@@ -9,7 +9,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* [!code highlight:start] */}
         <ThemeScript />
+        {/* [!code highlight:end] */}
       </head>
       <body>
         <ThemeButton />
@@ -28,9 +30,11 @@ import { ThemeIcon, ThemeToggle } from 'transition-theme/react'
   importAnimation(animation),
   !animation.preset && ``,
   `export function ThemeButton() {
-  return (`,
+  return (
+    // [!code highlight:start]`,
   openToggle(animation, '    '),
-  `      <ThemeIcon />
+  `    {/* [!code highlight:end] */}
+      <ThemeIcon />
     </ThemeToggle>
   )
 }`,
@@ -46,13 +50,17 @@ import { ThemeIcon, ThemeScript, ThemeToggle } from 'transition-theme/react'
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* [!code highlight:start] */}
         <ThemeScript />
+        {/* [!code highlight:end] */}
         <Meta />
         <Links />
       </head>
-      <body>`,
+      <body>
+        {/* [!code highlight:start] */}`,
   openToggle(animation, '        '),
-  `          <ThemeIcon />
+  `        {/* [!code highlight:end] */}
+          <ThemeIcon />
         </ThemeToggle>
         {children}
         <ScrollRestoration />
@@ -79,12 +87,16 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* [!code highlight:start] */}
         <ThemeScript />
+        {/* [!code highlight:end] */}
         <HeadContent />
       </head>
-      <body>`,
+      <body>
+        {/* [!code highlight:start] */}`,
   openToggle(animation, '        '),
-  `          <ThemeIcon />
+  `        {/* [!code highlight:end] */}
+          <ThemeIcon />
         </ThemeToggle>
         {children}
         <Scripts />

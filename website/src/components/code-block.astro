@@ -1,8 +1,9 @@
 ---
+import { transformerNotationHighlight } from '@shikijs/transformers'
 import { Code } from 'astro:components'
 import type { ComponentProps } from 'astro/types'
 
-import { getCode, type ExampleLine } from '../examples/lines.ts'
+import type { ExampleLine } from '../examples/lines.ts'
 
 import { DEFAULT_ANIMATION } from './animations.ts'
 import CopyButton from './copy-button.astro'
@@ -44,10 +45,10 @@ const transformer: Transformer = {
     themes={{ light: 'min-light', dark: 'min-dark' }}
     defaultColor="light-dark()"
     wrap={null}
-    transformers={[transformer]}
+    transformers={[transformerNotationHighlight(), transformer]}
   />
   <div class="copy">
-    <CopyButton text={getCode(lines, DEFAULT_ANIMATION)} />
+    <CopyButton text="" />
   </div>
 </div>
 
@@ -101,16 +102,18 @@ const transformer: Transformer = {
     user-select: none;
   }
 
-  .code :global(.line[data-for-animation]) {
+  .code :global(.line.highlighted) {
     background: var(--color-accent-soft);
     box-shadow: inset var(--border-focus) 0 0 var(--color-accent);
   }
 
-  .code :global(.line[data-for-animation])::before {
+  .code :global(.line.highlighted)::before {
     color: var(--color-accent);
   }
 
-  :global(html[data-animation]) .code :global(.line[data-for-animation]) {
+  :global(html[data-animation])
+    .code
+    :global(.line.highlighted[data-for-animation]) {
     animation: line-flash var(--duration-flash) var(--ease-out);
   }
 

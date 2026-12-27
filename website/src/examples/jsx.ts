@@ -7,9 +7,11 @@ export function jsxApp(entry: 'react' | 'preact' | 'solid'): Template {
     importAnimation(animation),
     !animation.preset && ``,
     `export default function App() {
-  return (`,
+  return (
+    // [!code highlight:start]`,
     openToggle(animation, '    '),
-    `      <ThemeIcon />
+    `    {/* [!code highlight:end] */}
+      <ThemeIcon />
     </ThemeToggle>
   )
 }`,
