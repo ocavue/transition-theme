@@ -18,6 +18,19 @@ function getPanel(tab: HTMLElement | null): HTMLElement | null {
   return document.getElementById(tab?.getAttribute('aria-controls') ?? '')
 }
 
+/**
+ * Keeps the code of a hidden panel in its template, outside the document.
+ */
+function moveCode(panel: Element, active: boolean): void {
+  const template = panel.querySelector<HTMLTemplateElement>(':scope > template')
+  if (!template) return
+  if (active) {
+    panel.append(template.content)
+  } else if (template.nextElementSibling) {
+    template.content.append(template.nextElementSibling)
+  }
+}
+
 function showPanels(): void {
   const frameworkPanel = getPanel(getSelectedTab(document))
   const codePanel = getPanel(frameworkPanel && getSelectedTab(frameworkPanel))
@@ -25,6 +38,7 @@ function showPanels(): void {
   for (const panel of panels) {
     const active = panel === frameworkPanel || panel === codePanel
     panel.toggleAttribute('data-active', active)
+    moveCode(panel, active)
   }
 }
 

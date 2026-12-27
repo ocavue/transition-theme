@@ -18,8 +18,9 @@ import sweep from 'transition-theme/presets/sweep'
 import wipe from 'transition-theme/presets/wipe'
 import zoom from 'transition-theme/presets/zoom'
 
-import { glitch } from './glitch.ts'
 import { shigureUiPreview } from './shigure-ui.ts'
+
+import { customAnimations } from './index.ts'
 
 export const previewAnimations: Partial<Record<string, TransitionAnimation>> = {
   ripple,
@@ -40,6 +41,6 @@ export const previewAnimations: Partial<Record<string, TransitionAnimation>> = {
   heart,
   clock,
   none,
-  glitch,
+  ...customAnimations,
   'shigure-ui': shigureUiPreview,
 }

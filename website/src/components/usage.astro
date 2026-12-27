@@ -58,7 +58,8 @@ import Section from './section.astro'
               aria-label="Code"
               data-active={i === 0 ? '' : undefined}
             >
-              <CodeBlock html={html} />
+              <template>{i > 0 && <CodeBlock html={html} />}</template>
+              {i === 0 && <CodeBlock html={html} />}
             </div>
           ))
         }
