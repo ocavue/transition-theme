@@ -32,6 +32,24 @@ const PRESET_NAMES: AnimationName[] = [
 export const CUSTOM_ANIMATIONS: AnimationInfo[] = [
   { name: 'glitch', exportName: 'glitch' },
   { name: 'shigure-ui', exportName: 'shigureUi' },
+  { name: 'paint-drip', exportName: 'paintDrip' },
+  { name: 'paint-splatter', exportName: 'paintSplatter' },
+  { name: 'ink-bleed', exportName: 'inkBleed' },
+  { name: 'sand-sweep', exportName: 'sandSweep' },
+  { name: 'pinwheel', exportName: 'pinwheel' },
+  { name: 'hilbert-curve', exportName: 'hilbertCurve' },
+  { name: 'tile-implosion', exportName: 'tileImplosion' },
+  { name: 'scribble', exportName: 'scribble' },
+  { name: 'spiral-vortex', exportName: 'spiralVortex' },
+  { name: 'keyhole', exportName: 'keyhole' },
+  { name: 'crt-power-off', exportName: 'crtPowerOff' },
+  { name: 'black-hole', exportName: 'blackHole' },
+  { name: 'rubber-stamp', exportName: 'rubberStamp' },
+  { name: 'rocket-launch', exportName: 'rocketLaunch' },
+  { name: 'earthquake', exportName: 'earthquake' },
+  { name: 'bounce-drop', exportName: 'bounceDrop' },
+  { name: 'corner-pin', exportName: 'cornerPin' },
+  { name: 'rising-fog', exportName: 'risingFog' },
 ]
 
 export const ANIMATIONS: AnimationInfo[] = [
