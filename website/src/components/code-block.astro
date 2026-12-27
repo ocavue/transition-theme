@@ -19,6 +19,9 @@ const { lines, lang } = Astro.props
 const code = lines.map((line) => line.text).join('\n')
 
 const transformer: Transformer = {
+  pre(node) {
+    delete node.properties.style
+  },
   line(node, line) {
     const animation = lines[line - 1]?.animation
     if (!animation) return
@@ -47,9 +50,6 @@ const transformer: Transformer = {
 
 <style>
   .code {
-    --pad-start: var(--space-4);
-    --pad-end: var(--space-gutter);
-
     display: grid;
     grid-template-columns: minmax(max-content, 1fr);
     height: 100%;
@@ -66,7 +66,6 @@ const transformer: Transformer = {
   .code :global(pre) {
     grid-area: 1 / 1;
     padding-block: var(--space-5);
-    background: none !important;
     counter-reset: line;
     tab-size: 2;
   }
@@ -77,13 +76,11 @@ const transformer: Transformer = {
 
   .code :global(code) {
     display: block;
-    width: max-content;
-    min-width: 100%;
   }
 
   .code :global(.line) {
     display: block;
-    padding-inline: var(--pad-start) var(--pad-end);
+    padding-inline: var(--space-4) var(--space-gutter);
   }
 
   .code :global(.line[hidden]) {
