@@ -1,6 +1,4 @@
 ---
-import CopyButton from './copy-button.astro'
-
 interface Props {
   html: string
 }
@@ -8,12 +6,7 @@ interface Props {
 const { html } = Astro.props
 ---
 
-<div class="code" data-code>
-  <Fragment set:html={html} />
-  <div class="copy">
-    <CopyButton />
-  </div>
-</div>
+<div class="code" set:html={html} />
 
 <style>
   .code {
@@ -31,7 +24,6 @@ const { html } = Astro.props
   }
 
   .code :global(pre) {
-    grid-area: 1 / 1;
     padding-block: var(--space-5);
     counter-reset: line;
     tab-size: 2;
@@ -68,13 +60,5 @@ const { html } = Astro.props
 
   .code :global(.line.highlighted)::before {
     color: var(--color-accent);
-  }
-
-  .copy {
-    position: sticky;
-    top: var(--space-3);
-    right: var(--space-3);
-    grid-area: 1 / 1;
-    place-self: start end;
   }
 </style>

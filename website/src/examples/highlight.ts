@@ -14,6 +14,7 @@ const highlighter = await createHighlighter({
   themes: ['min-light', 'min-dark'],
 })
 const colors = transformerStyleToClass({ classPrefix: 'c-' })
+const codeIds = new Map<string, string>()
 
 function markAnimationLines(lines: ExampleLine[]): ShikiTransformer {
   return {
@@ -22,6 +23,12 @@ function markAnimationLines(lines: ExampleLine[]): ShikiTransformer {
       if (animation) node.properties['data-for-animation'] = animation
     },
   }
+}
+
+function getCodeId(html: string): string {
+  const id = codeIds.get(html) ?? `code-${codeIds.size}`
+  codeIds.set(html, id)
+  return id
 }
 
 function highlightFile({ path, lang, lines, animation }: ExampleFile) {
@@ -38,7 +45,7 @@ function highlightFile({ path, lang, lines, animation }: ExampleFile) {
       colors,
     ],
   })
-  return { path, animation, html }
+  return { path, animation, codeId: getCodeId(html) }
 }
 
 export const highlightedExamples = examples.map((example) => ({
@@ -47,5 +54,7 @@ export const highlightedExamples = examples.map((example) => ({
 }))
 
 export type HighlightedExample = (typeof highlightedExamples)[number]
+
+export const codeBlocks = Array.from(codeIds, ([html, id]) => ({ html, id }))
 
 export const colorCSS = colors.getCSS()

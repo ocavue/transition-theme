@@ -1,7 +1,9 @@
 ---
 import { animationCSS } from '../examples/animation-css.ts'
-import { colorCSS, highlightedExamples } from '../examples/highlight.ts'
+import { codeBlocks, colorCSS, highlightedExamples } from '../examples/highlight.ts'
 
+import CodeBlock from './code-block.astro'
+import CopyButton from './copy-button.astro'
 import ExampleFiles from './example-files.astro'
 import LiveToggle from './live-toggle.astro'
 import Section from './section.astro'
@@ -28,22 +30,40 @@ import Section from './section.astro'
         ))
       }
     </div>
-    <div class="panels">
-      {
-        highlightedExamples.map((example, i) => (
-          <div
-            class="panel"
-            role="tabpanel"
-            id={`panel-${example.id}`}
-            aria-labelledby={`tab-${example.id}`}
-            data-active={i === 0 ? '' : undefined}
-          >
-            <ExampleFiles example={example}>
-              <LiveToggle entry={example.entry} />
-            </ExampleFiles>
-          </div>
-        ))
-      }
+    <div class="content">
+      <div class="panels">
+        {
+          highlightedExamples.map((example, i) => (
+            <div
+              class="panel"
+              role="tabpanel"
+              id={`panel-${example.id}`}
+              data-active={i === 0 ? '' : undefined}
+            >
+              <ExampleFiles example={example}>
+                <LiveToggle entry={example.entry} />
+              </ExampleFiles>
+            </div>
+          ))
+        }
+      </div>
+      <div class="panels" data-code>
+        {
+          codeBlocks.map(({ id, html }, i) => (
+            <div
+              class="panel"
+              role="tabpanel"
+              id={id}
+              data-active={i === 0 ? '' : undefined}
+            >
+              <CodeBlock html={html} />
+            </div>
+          ))
+        }
+        <div class="copy">
+          <CopyButton />
+        </div>
+      </div>
     </div>
   </div>
 </Section>
@@ -103,11 +123,17 @@ import Section from './section.astro'
       width var(--duration-slow) var(--ease-out);
   }
 
-  .panels {
+  .content {
     display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
     min-width: 0;
     height: var(--size-code-panel);
+  }
+
+  .panels {
+    position: relative;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   }
 
   .panel {
@@ -125,6 +151,12 @@ import Section from './section.astro'
     visibility: visible;
     content-visibility: visible;
     transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .copy {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
   }
 
   @media (hover: hover) {
@@ -154,7 +186,7 @@ import Section from './section.astro'
       text-align: start;
     }
 
-    .panels {
+    .content {
       height: auto;
       contain: size;
     }
