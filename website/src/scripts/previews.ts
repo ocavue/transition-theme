@@ -91,12 +91,22 @@ for (const preview of document.querySelectorAll<HTMLElement>(
     })
   }
 
+  const handlePointerLeave = (event: PointerEvent) => {
+    if (event.pointerType === 'touch') return
+    // A view transition covers the page, so the pointer leaves every tile.
+    if (document.activeViewTransition) {
+      document.addEventListener('pointerover', handlePointerLeave, {
+        once: true,
+      })
+      return
+    }
+    maybeStop()
+  }
+
   tile.addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'touch') play()
   })
-  tile.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'touch') maybeStop()
-  })
+  tile.addEventListener('pointerleave', handlePointerLeave)
   tile.addEventListener('focusin', () => {
     if (tile.matches(':focus-visible')) play()
   })
