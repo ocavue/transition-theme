@@ -25,6 +25,7 @@ function animateLayer(
   const animation = element.animate(keyframes, {
     ...timing,
     ...(reducedMotion ? { duration: 0 } : {}),
+    fill: 'backwards',
   })
   return [animation]
 }
@@ -40,21 +41,46 @@ for (const preview of document.querySelectorAll<HTMLElement>(
   const tile = preview.closest<HTMLElement>('[data-animation-tile]') ?? preview
   let animations: Animation[] | undefined
 
+  const setReversed = (reversed: boolean) => {
+    for (const animation of animations ?? []) {
+      if (animation.playbackRate < 0 !== reversed) animation.reverse()
+    }
+  }
+
+  const clear = () => {
+    for (const animation of animations ?? []) animation.cancel()
+    animations = undefined
+    delete preview.dataset.playing
+  }
+
+  const handleFinish = () => {
+    const reversed = animations?.every((animation) => {
+      return animation.playbackRate < 0 && animation.playState === 'finished'
+    })
+    if (reversed) clear()
+  }
+
   const play = () => {
-    if (animations) return
+    if (animations) {
+      setReversed(false)
+      return
+    }
     preview.dataset.playing = ''
     const spec = animation(getGeometry(preview))
     animations = [
       ...animateLayer(oldLayer, spec.old),
       ...animateLayer(nextLayer, spec.new),
     ]
+    for (const animation of animations) animation.onfinish = handleFinish
   }
 
   const stop = () => {
-    if (!animations) return
-    for (const animation of animations) animation.cancel()
-    animations = undefined
-    delete preview.dataset.playing
+    // At time 0, `reverse()` jumps to the end of the animation.
+    if (animations?.some((animation) => animation.currentTime)) {
+      setReversed(true)
+    } else {
+      clear()
+    }
   }
 
   const maybeStop = () => {
@@ -65,12 +91,22 @@ for (const preview of document.querySelectorAll<HTMLElement>(
     })
   }
 
+  const handlePointerLeave = (event: PointerEvent) => {
+    if (event.pointerType === 'touch') return
+    // A view transition covers the page, so the pointer leaves every tile.
+    if (document.activeViewTransition) {
+      document.addEventListener('pointerover', handlePointerLeave, {
+        once: true,
+      })
+      return
+    }
+    maybeStop()
+  }
+
   tile.addEventListener('pointerenter', (event) => {
     if (event.pointerType !== 'touch') play()
   })
-  tile.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'touch') maybeStop()
-  })
+  tile.addEventListener('pointerleave', handlePointerLeave)
   tile.addEventListener('focusin', () => {
     if (tile.matches(':focus-visible')) play()
   })
