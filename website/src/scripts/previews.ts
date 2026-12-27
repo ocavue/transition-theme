@@ -41,15 +41,28 @@ for (const preview of document.querySelectorAll<HTMLElement>(
   const tile = preview.closest<HTMLElement>('[data-animation-tile]') ?? preview
   let animations: Animation[] | undefined
 
-  const setPlaybackRate = (playbackRate: 1 | -1) => {
+  const setReversed = (reversed: boolean) => {
     for (const animation of animations ?? []) {
-      animation.playbackRate = playbackRate
+      if (animation.playbackRate < 0 !== reversed) animation.reverse()
     }
+  }
+
+  const clear = () => {
+    for (const animation of animations ?? []) animation.cancel()
+    animations = undefined
+    delete preview.dataset.playing
+  }
+
+  const handleFinish = () => {
+    const reversed = animations?.every((animation) => {
+      return animation.playbackRate < 0 && animation.playState === 'finished'
+    })
+    if (reversed) clear()
   }
 
   const play = () => {
     if (animations) {
-      setPlaybackRate(1)
+      setReversed(false)
       return
     }
     preview.dataset.playing = ''
@@ -58,24 +71,22 @@ for (const preview of document.querySelectorAll<HTMLElement>(
       ...animateLayer(oldLayer, spec.old),
       ...animateLayer(nextLayer, spec.new),
     ]
-    for (const animation of animations) animation.onfinish = clearIfReversed
+    for (const animation of animations) animation.onfinish = handleFinish
   }
 
-  const clearIfReversed = () => {
-    const reversed = animations?.every((animation) => {
-      return animation.playbackRate < 0 && animation.playState === 'finished'
-    })
-    if (!animations || !reversed) return
-    for (const animation of animations) animation.cancel()
-    animations = undefined
-    delete preview.dataset.playing
+  const stop = () => {
+    // At time 0, `reverse()` jumps to the end of the animation.
+    if (animations?.some((animation) => animation.currentTime)) {
+      setReversed(true)
+    } else {
+      clear()
+    }
   }
 
-  const maybeReverse = () => {
+  const maybeStop = () => {
     requestAnimationFrame(() => {
       if (!tile.matches(':hover') && !tile.matches(':focus-visible')) {
-        setPlaybackRate(-1)
-        clearIfReversed()
+        stop()
       }
     })
   }
@@ -84,10 +95,10 @@ for (const preview of document.querySelectorAll<HTMLElement>(
     if (event.pointerType !== 'touch') play()
   })
   tile.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'touch') maybeReverse()
+    if (event.pointerType !== 'touch') maybeStop()
   })
   tile.addEventListener('focusin', () => {
     if (tile.matches(':focus-visible')) play()
   })
-  tile.addEventListener('focusout', maybeReverse)
+  tile.addEventListener('focusout', maybeStop)
 }
