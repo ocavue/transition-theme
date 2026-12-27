@@ -44,8 +44,8 @@ export type TransitionAnimation = (geometry: AnimationGeometry) => AnimationSpec
  * - `reverse`: plays the animation backward. A shape then closes over the old
  *   theme, and `zoom` zooms out.
  * - `origin`: starts at the center of the page, or at the point where the user
- *   triggered the toggle. The default is `"center"` for `sparkle` and `zoom`,
- *   and `"pointer"` for the others.
+ *   triggered the toggle. The default is `"center"` for `polka-dots`, `sparkle`,
+ *   and `zoom`, and `"pointer"` for the others.
  */
 export type AnimationConfig =
   | {
@@ -157,6 +157,98 @@ export type AnimationConfig =
       easing?: string
       reverse?: boolean
       origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'liquid-fill'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'liquid-pools'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'polka-dots'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'sonar-ping'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+      origin?: 'center' | 'pointer'
+    }
+  | {
+      name: 'venetian-blinds'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'wave-blinds'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'xor-discs'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'halftone-wave'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'bubble-pop'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'zipper'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'eye-blink'
+      duration?: number
+      easing?: string
+    }
+  | {
+      name: 'page-turn'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'whip-pan'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'card-flip'
+      duration?: number
+      easing?: string
+      reverse?: boolean
+    }
+  | {
+      name: 'cube-turn'
+      duration?: number
+      easing?: string
+      reverse?: boolean
     }
   | {
       name: 'none'
