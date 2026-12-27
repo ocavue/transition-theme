@@ -117,11 +117,13 @@ import Section from './section.astro'
     min-width: 0;
     opacity: 0;
     visibility: hidden;
+    content-visibility: hidden;
   }
 
   .panel[data-active] {
     opacity: 1;
     visibility: visible;
+    content-visibility: visible;
     transition: opacity var(--duration-base) var(--ease-out);
   }
 

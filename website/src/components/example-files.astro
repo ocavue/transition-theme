@@ -117,10 +117,12 @@ const files = example.files.map((file, i) => ({
     grid-area: 1 / 1;
     min-width: 0;
     visibility: hidden;
+    content-visibility: hidden;
   }
 
   .panel[data-active] {
     visibility: inherit;
+    content-visibility: visible;
   }
 
   @media (hover: hover) {
