@@ -97,9 +97,3 @@ pre {
 .dark .icon-moon {
   display: block;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition {
-    display: none;
-  }
-}
