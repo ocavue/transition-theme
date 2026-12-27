@@ -36,7 +36,7 @@ const loaders: {
   'liquid-pools': () => import('../presets/liquid-pools.ts'),
   'polka-dots': () => import('../presets/polka-dots.ts'),
   'sonar-ping': () => import('../presets/sonar-ping.ts'),
-  'venetian-blinds': () => import('../presets/venetian-blinds.ts'),
+  'vertical-blinds': () => import('../presets/vertical-blinds.ts'),
   'wave-blinds': () => import('../presets/wave-blinds.ts'),
   'xor-discs': () => import('../presets/xor-discs.ts'),
   'halftone-wave': () => import('../presets/halftone-wave.ts'),

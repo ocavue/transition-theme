@@ -186,7 +186,7 @@ export type AnimationConfig =
       origin?: 'center' | 'pointer'
     }
   | {
-      name: 'venetian-blinds'
+      name: 'vertical-blinds'
       duration?: number
       easing?: string
       reverse?: boolean

@@ -12,9 +12,9 @@ const SLATS = 12
 const OPEN_RATIO = 0.45
 const OVERLAP = 1.5
 
-export default function venetianBlinds(
+export default function verticalBlinds(
   { width, height }: AnimationGeometry,
-  config?: BuiltinAnimationOptions<'venetian-blinds'>,
+  config?: BuiltinAnimationOptions<'vertical-blinds'>,
 ): AnimationSpec {
   const slatWidth = width / SLATS
 

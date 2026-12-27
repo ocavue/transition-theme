@@ -128,7 +128,7 @@ Tailwind CSS needs configuration, because `dark:` follows the system theme by de
 
 ## Animations
 
-`animation` takes a name: `ripple` (default), `circle`, `mosaic`, `sweep`, `wipe`, `diagonal`, `blur`, `zoom`, `fade`, `diamond`, `hexagon`, `square`, `split`, `scanline`, `sparkle`, `heart`, `clock`, `liquid-fill`, `liquid-pools`, `polka-dots`, `sonar-ping`, `venetian-blinds`, `wave-blinds`, `xor-discs`, `halftone-wave`, `bubble-pop`, `zipper`, `eye-blink`, `page-turn`, `whip-pan`, `card-flip`, `cube-turn`, or `none`.
+`animation` takes a name: `ripple` (default), `circle`, `mosaic`, `sweep`, `wipe`, `diagonal`, `blur`, `zoom`, `fade`, `diamond`, `hexagon`, `square`, `split`, `scanline`, `sparkle`, `heart`, `clock`, `liquid-fill`, `liquid-pools`, `polka-dots`, `sonar-ping`, `vertical-blinds`, `wave-blinds`, `xor-discs`, `halftone-wave`, `bubble-pop`, `zipper`, `eye-blink`, `page-turn`, `whip-pan`, `card-flip`, `cube-turn`, or `none`.
 
 To set options, pass an object:
 

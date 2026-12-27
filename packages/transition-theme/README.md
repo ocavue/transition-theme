@@ -516,7 +516,7 @@ A browser without view transitions changes the theme at once.
 
 - `liquid-fill`: liquid that sloshes up from the bottom
 - `halftone-wave`: comic-print dots that grow from the left to the right
-- `venetian-blinds`: slats that open one after another
+- `vertical-blinds`: slats that open one after another
 - `wave-blinds`: strips that drop one after another
 - `zipper`: two rows of teeth that close from the left to the right
 - `bubble-pop`: bubbles that pop open at random places

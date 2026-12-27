@@ -25,7 +25,7 @@ import sparkle from 'transition-theme/presets/sparkle'
 import split from 'transition-theme/presets/split'
 import square from 'transition-theme/presets/square'
 import sweep from 'transition-theme/presets/sweep'
-import venetianBlinds from 'transition-theme/presets/venetian-blinds'
+import verticalBlinds from 'transition-theme/presets/vertical-blinds'
 import waveBlinds from 'transition-theme/presets/wave-blinds'
 import whipPan from 'transition-theme/presets/whip-pan'
 import wipe from 'transition-theme/presets/wipe'
@@ -58,7 +58,7 @@ export const previewAnimations: Partial<Record<string, TransitionAnimation>> = {
   'liquid-pools': liquidPools,
   'polka-dots': polkaDots,
   'sonar-ping': sonarPing,
-  'venetian-blinds': venetianBlinds,
+  'vertical-blinds': verticalBlinds,
   'wave-blinds': waveBlinds,
   'xor-discs': xorDiscs,
   'halftone-wave': halftoneWave,

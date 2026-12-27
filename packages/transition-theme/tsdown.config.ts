@@ -34,7 +34,7 @@ export default defineConfig({
     'presets/liquid-pools': './src/presets/liquid-pools.ts',
     'presets/polka-dots': './src/presets/polka-dots.ts',
     'presets/sonar-ping': './src/presets/sonar-ping.ts',
-    'presets/venetian-blinds': './src/presets/venetian-blinds.ts',
+    'presets/vertical-blinds': './src/presets/vertical-blinds.ts',
     'presets/wave-blinds': './src/presets/wave-blinds.ts',
     'presets/xor-discs': './src/presets/xor-discs.ts',
     'presets/halftone-wave': './src/presets/halftone-wave.ts',

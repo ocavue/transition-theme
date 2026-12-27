@@ -30,7 +30,7 @@ const PRESET_NAMES: AnimationName[] = [
   'liquid-pools',
   'polka-dots',
   'sonar-ping',
-  'venetian-blinds',
+  'vertical-blinds',
   'wave-blinds',
   'xor-discs',
   'halftone-wave',
