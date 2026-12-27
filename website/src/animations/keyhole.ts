@@ -29,7 +29,7 @@ export function keyhole({ width, height }: AnimationGeometry): AnimationSpec {
   const x = width / 2
   const y = 0.42 * height
   const radius = 0.13 * height
-  const fullScale = Math.hypot(x, height - y) / radius
+  const fullScale = (1.01 * Math.hypot(x, height - y)) / radius
 
   const getScale = (progress: number) => {
     if (progress < 0.5) return easeOutBack(getProgress(progress, 0, 0.2))

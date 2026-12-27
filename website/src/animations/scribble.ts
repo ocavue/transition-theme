@@ -62,7 +62,7 @@ export function scribble({ width, height }: AnimationGeometry): AnimationSpec {
   const getPath = (progress: number) => {
     const head = getProgress(progress, 0, DRAW_RATIO) * STROKES
     const spread = easeInOut(getProgress(progress, 0.55, 1))
-    const thickness = gap * (0.95 + 1.4 * spread)
+    const thickness = gap * (0.95 + 2.2 * spread)
     const strokes = turns.slice(1).map((end, i) => {
       const drawn = Math.min(Math.max(head - i, 0), 1)
       return createStroke(turns[i] ?? end, end, drawn, thickness)
