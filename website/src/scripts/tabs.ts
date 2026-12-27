@@ -8,22 +8,38 @@ const KEY_STEPS: Partial<Record<string, number>> = {
   ArrowUp: -1,
 }
 
+const panels = document.querySelectorAll('[role="tabpanel"]')
+
+function getSelectedTab(root: ParentNode): HTMLElement | null {
+  return root.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]')
+}
+
+function getPanel(tab: HTMLElement | null): HTMLElement | null {
+  return document.getElementById(tab?.getAttribute('aria-controls') ?? '')
+}
+
+function showPanels(): void {
+  const frameworkPanel = getPanel(getSelectedTab(document))
+  const codePanel = getPanel(frameworkPanel && getSelectedTab(frameworkPanel))
+
+  for (const panel of panels) {
+    const active = panel === frameworkPanel || panel === codePanel
+    panel.toggleAttribute('data-active', active)
+  }
+}
+
 function setupTabs(tablist: HTMLElement): void {
   const tabs = Array.from(tablist.querySelectorAll<HTMLElement>('[role="tab"]'))
 
-  const getSelected = () => {
-    return tablist.querySelector<HTMLElement>('[aria-selected="true"]')
-  }
-  const moveIndicator = trackIndicator(tablist, getSelected)
+  const moveIndicator = trackIndicator(tablist, () => getSelectedTab(tablist))
 
   const select = (selected: HTMLElement) => {
     for (const tab of tabs) {
       const active = tab === selected
-      const panelId = tab.getAttribute('aria-controls') ?? ''
       tab.setAttribute('aria-selected', String(active))
       tab.tabIndex = active ? 0 : -1
-      document.getElementById(panelId)?.toggleAttribute('data-active', active)
     }
+    showPanels()
     moveIndicator()
   }
 
@@ -33,7 +49,7 @@ function setupTabs(tablist: HTMLElement): void {
   }
 
   const showAnimationTab = () => {
-    const animation = getSelected()?.dataset.forAnimation
+    const animation = getSelectedTab(tablist)?.dataset.forAnimation
     const selected = getSelectedAnimation()
     if (!animation || animation === selected) return
     const tab =

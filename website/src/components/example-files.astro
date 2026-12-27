@@ -1,70 +1,40 @@
 ---
 import type { HighlightedExample } from '../examples/highlight.ts'
 
-import CodeBlock from './code-block.astro'
-
 interface Props {
   example: HighlightedExample
 }
 
 const { example } = Astro.props
-const files = example.files.map((file, i) => ({
-  ...file,
-  id: `${example.id}-file-${i}`,
-}))
 ---
 
-<div class="example">
-  <div class="bar">
-    <div
-      class="files"
-      role="tablist"
-      aria-label={`${example.name} files`}
-      data-tabs
-    >
-      {
-        files.map((file, i) => (
-          <button
-            type="button"
-            class="file"
-            role="tab"
-            id={`tab-${file.id}`}
-            aria-controls={`panel-${file.id}`}
-            aria-selected={i === 0 ? 'true' : 'false'}
-            tabindex={i === 0 ? 0 : -1}
-            data-for-animation={file.animation}
-          >
-            {file.path}
-          </button>
-        ))
-      }
-    </div>
-    <div class="live"><slot /></div>
-  </div>
-  <div class="panels">
+<div class="bar">
+  <div
+    class="files"
+    role="tablist"
+    aria-label={`${example.name} files`}
+    data-tabs
+  >
     {
-      files.map((file, i) => (
-        <div
-          class="panel"
-          role="tabpanel"
-          id={`panel-${file.id}`}
-          aria-labelledby={`tab-${file.id}`}
-          data-active={i === 0 ? '' : undefined}
+      example.files.map((file, i) => (
+        <button
+          type="button"
+          class="file"
+          role="tab"
+          aria-controls={file.codeId}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-for-animation={file.animation}
         >
-          <CodeBlock html={file.html} />
-        </div>
+          {file.path}
+        </button>
       ))
     }
   </div>
+  <div class="live"><slot /></div>
 </div>
 
 <style>
-  .example {
-    display: grid;
-    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
-    min-width: 0;
-  }
-
   .bar {
     display: flex;
     align-items: stretch;
@@ -106,23 +76,6 @@ const files = example.files.map((file, i) => ({
     place-items: center;
     padding: var(--space-1) var(--space-3);
     border-left: var(--border-hairline) solid var(--color-line);
-  }
-
-  .panels {
-    display: grid;
-    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  }
-
-  .panel {
-    grid-area: 1 / 1;
-    min-width: 0;
-    visibility: hidden;
-    content-visibility: hidden;
-  }
-
-  .panel[data-active] {
-    visibility: inherit;
-    content-visibility: visible;
   }
 
   @media (hover: hover) {

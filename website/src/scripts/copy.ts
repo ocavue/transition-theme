@@ -3,9 +3,9 @@ const COPIED_MS = 1600
 const timers = new WeakMap<HTMLElement, number>()
 
 function getText(button: HTMLElement): string {
-  const block = button.closest('[data-code]')
-  if (!block) return button.dataset.copy ?? ''
-  return Array.from(block.querySelectorAll('.line'))
+  const code = button.closest('[data-code]')
+  if (!code) return button.dataset.copy ?? ''
+  return Array.from(code.querySelectorAll('[data-active] .line'))
     .filter((line) => line.checkVisibility())
     .map((line) => line.textContent)
     .join('\n')
