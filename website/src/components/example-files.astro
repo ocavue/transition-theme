@@ -21,7 +21,6 @@ const { example } = Astro.props
           type="button"
           class="file"
           role="tab"
-          id={`tab-${example.id}-file-${i}`}
           aria-controls={file.codeId}
           aria-selected={i === 0 ? 'true' : 'false'}
           tabindex={i === 0 ? 0 : -1}

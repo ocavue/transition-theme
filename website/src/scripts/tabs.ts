@@ -19,17 +19,13 @@ function getPanel(tab: HTMLElement | null): HTMLElement | null {
 }
 
 function showPanels(): void {
-  const frameworkTab = getSelectedTab(document)
-  const frameworkPanel = getPanel(frameworkTab)
-  const fileTab = frameworkPanel && getSelectedTab(frameworkPanel)
-  const codePanel = getPanel(fileTab)
+  const frameworkPanel = getPanel(getSelectedTab(document))
+  const codePanel = getPanel(frameworkPanel && getSelectedTab(frameworkPanel))
 
   for (const panel of panels) {
     const active = panel === frameworkPanel || panel === codePanel
     panel.toggleAttribute('data-active', active)
   }
-  frameworkPanel?.setAttribute('aria-labelledby', frameworkTab?.id ?? '')
-  codePanel?.setAttribute('aria-labelledby', fileTab?.id ?? '')
 }
 
 function setupTabs(tablist: HTMLElement): void {
@@ -91,4 +87,3 @@ function setupTabs(tablist: HTMLElement): void {
 for (const tablist of document.querySelectorAll<HTMLElement>('[data-tabs]')) {
   setupTabs(tablist)
 }
-showPanels()

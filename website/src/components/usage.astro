@@ -38,6 +38,7 @@ import Section from './section.astro'
               class="panel"
               role="tabpanel"
               id={`panel-${example.id}`}
+              aria-labelledby={`tab-${example.id}`}
               data-active={i === 0 ? '' : undefined}
             >
               <ExampleFiles example={example}>
@@ -54,6 +55,7 @@ import Section from './section.astro'
               class="panel"
               role="tabpanel"
               id={id}
+              aria-label="Code"
               data-active={i === 0 ? '' : undefined}
             >
               <CodeBlock html={html} />
@@ -155,8 +157,8 @@ import Section from './section.astro'
 
   .copy {
     position: absolute;
-    top: var(--space-4);
-    right: var(--space-4);
+    top: var(--space-3);
+    right: var(--space-3);
   }
 
   @media (hover: hover) {
